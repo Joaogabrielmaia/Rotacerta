@@ -1,0 +1,45 @@
+* 5ad8a00 06/12/2026 11:31 joaogabrielmaia ci: script que gera evidências locais reproduzíveis (auditoria A5)
+* 473feeb 06/12/2026 11:30 joaogabrielmaia test: rastreabilidade por requisito, teste de painel no navegador e testes menos frágeis
+* d64f41e 06/12/2026 11:28 joaogabrielmaia fix(ci): corrige riscos do Kotlin DSL e implanta o dist/ testado no commit
+*   2b6add8 06/12/2026 10:52 joaogabrielmaia Merge branch 'docs/plano-gc'
+|\  
+| * 71c5203 06/12/2026 10:52 joaogabrielmaia docs: plano de gerenciamento de configuração v1.0
+|/  
+*   6a558dc 06/12/2026 10:48 joaogabrielmaia Merge branch 'docs/documentacao'
+|\  
+| * 3130c79 06/12/2026 10:48 joaogabrielmaia docs: README, guia de implantação e convenções do repositório
+|/  
+*   7cdc487 06/12/2026 10:46 joaogabrielmaia Merge branch 'feature/pipeline-teamcity'
+|\  
+| * 1046ab5 06/12/2026 10:46 joaogabrielmaia deploy: blueprint do Render para o serviço web gratuito
+| * 70084dd 06/12/2026 10:46 joaogabrielmaia ci(teamcity): pipeline em Kotlin DSL com etapas de commit, aceitação e lançamento
+| * 7d3fbd4 06/12/2026 10:46 joaogabrielmaia ci: scripts das etapas de aceitação e lançamento
+| * 82fe2cb 06/12/2026 10:46 joaogabrielmaia build: imagem Docker multi-stage com healthcheck
+|/  
+*   dd05d0a 06/12/2026 10:42 joaogabrielmaia Merge branch 'fix/vulnerabilidade-zod'
+|\  
+| * b0f1147 06/12/2026 10:42 joaogabrielmaia fix(deps): atualiza zod para 4.x (GHSA-mrhx-c7xc-m3w5)
+|/  
+*   04d0f3b 06/12/2026 10:42 joaogabrielmaia Merge branch 'feature/testes-automatizados'
+|\  
+| * 0606368 06/12/2026 10:42 joaogabrielmaia chore: análise estática com ESLint
+| * b4ac476 06/12/2026 10:42 joaogabrielmaia test(aceitacao): cenários BDD em português com Cucumber
+| * 386532c 06/12/2026 10:42 joaogabrielmaia test: testes de unidade e integração com Vitest e Supertest
+|/  
+*   6807865 06/12/2026 10:39 joaogabrielmaia Merge branch 'feature/painel-web'
+|\  
+| * 9e9826d 06/12/2026 10:39 joaogabrielmaia feat(web): painel para acompanhar e operar os pedidos
+|/  
+*   f2afaa6 06/12/2026 10:39 joaogabrielmaia Merge branch 'feature/api-rest'
+|\  
+| * a52e139 06/12/2026 10:39 joaogabrielmaia feat(api): rotas REST, validação de entrada e tratamento de erros
+|/  
+*   9366e62 06/12/2026 10:39 joaogabrielmaia Merge branch 'feature/servicos'
+|\  
+| * 24a268d 06/12/2026 10:39 joaogabrielmaia feat(servicos): regras de clientes, entregadores, pedidos e relatórios
+|/  
+*   8a28410 06/12/2026 10:39 joaogabrielmaia Merge branch 'feature/dominio'
+|\  
+| * 761e854 06/12/2026 10:39 joaogabrielmaia feat(dominio): entidades, máquina de estados do pedido e cálculo de frete
+|/  
+* f5a798c 06/12/2026 10:39 joaogabrielmaia chore: estrutura inicial do projeto Node.js com TypeScript

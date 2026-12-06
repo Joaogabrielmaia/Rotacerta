@@ -9,7 +9,7 @@ trabalho="$(mktemp -d)"
 pids=()
 trap 'kill "${pids[@]}" >/dev/null 2>&1 || true; rm -rf "$trabalho"' EXIT
 
-rm -rf "$destino" && mkdir -p "$destino"
+mkdir -p "$destino" && find "$destino" -maxdepth 1 -type f ! -name README.md -delete
 git clone -q "$raiz" "$trabalho/repo"
 cd "$trabalho/repo" || exit 1
 export APP_VERSION="1.0.0-evidencia" SEM_DOCKER=1

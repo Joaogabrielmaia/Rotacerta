@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="51" failures="0" errors="0" time="0.067998244">
+    <testsuite name="tests/unit/clienteService.test.ts" timestamp="2026-12-06T14:31:14.615Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.006402692">
+        <testcase classname="tests/unit/clienteService.test.ts" name="ClienteService &gt; normaliza nome e e-mail ao criar" time="0.00289751">
+        </testcase>
+        <testcase classname="tests/unit/clienteService.test.ts" name="ClienteService &gt; não aceita e-mail duplicado" time="0.000514337">
+        </testcase>
+        <testcase classname="tests/unit/clienteService.test.ts" name="ClienteService &gt; filtra por cidade sem diferenciar maiúsculas" time="0.001052594">
+        </testcase>
+        <testcase classname="tests/unit/clienteService.test.ts" name="ClienteService &gt; lança NotFoundError para id inexistente" time="0.000253889">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/config.test.ts" timestamp="2026-12-06T14:31:14.617Z" hostname="vm" tests="3" failures="0" errors="0" skipped="0" time="0.006187163">
+        <testcase classname="tests/unit/config.test.ts" name="carregarConfig &gt; usa valores padrão" time="0.002880687">
+        </testcase>
+        <testcase classname="tests/unit/config.test.ts" name="carregarConfig &gt; lê variáveis de ambiente" time="0.00072565">
+        </testcase>
+        <testcase classname="tests/unit/config.test.ts" name="carregarConfig &gt; rejeita porta inválida" time="0.000848311">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/entregadorService.test.ts" timestamp="2026-12-06T14:31:14.617Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.006861634">
+        <testcase classname="tests/unit/entregadorService.test.ts" name="EntregadorService &gt; usa capacidade padrão do veículo" time="0.002323181">
+        </testcase>
+        <testcase classname="tests/unit/entregadorService.test.ts" name="EntregadorService &gt; lista apenas ativos quando pedido" time="0.001001979">
+        </testcase>
+        <testcase classname="tests/unit/entregadorService.test.ts" name="EntregadorService &gt; soma só pedidos em andamento na carga atual" time="0.000242693">
+        </testcase>
+        <testcase classname="tests/unit/entregadorService.test.ts" name="EntregadorService &gt; bloqueia atribuição acima da capacidade" time="0.000902593">
+        </testcase>
+        <testcase classname="tests/unit/entregadorService.test.ts" name="EntregadorService &gt; bloqueia entregador inativo" time="0.000287876">
+        </testcase>
+        <testcase classname="tests/unit/entregadorService.test.ts" name="EntregadorService &gt; lança NotFoundError para id inexistente" time="0.00016849">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/frete.test.ts" timestamp="2026-12-06T14:31:14.618Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="0.004369782">
+        <testcase classname="tests/unit/frete.test.ts" name="calcularFrete &gt; cobra taxa base mais quilometragem dentro da franquia de peso" time="0.001633787">
+        </testcase>
+        <testcase classname="tests/unit/frete.test.ts" name="calcularFrete &gt; cobra o peso que passa da franquia" time="0.000140181">
+        </testcase>
+        <testcase classname="tests/unit/frete.test.ts" name="calcularFrete &gt; aplica multiplicador na entrega expressa" time="0.000099265">
+        </testcase>
+        <testcase classname="tests/unit/frete.test.ts" name="calcularFrete &gt; respeita o valor mínimo" time="0.000086137">
+        </testcase>
+        <testcase classname="tests/unit/frete.test.ts" name="calcularFrete &gt; rejeita distância 0 e peso 2" time="0.000260613">
+        </testcase>
+        <testcase classname="tests/unit/frete.test.ts" name="calcularFrete &gt; rejeita distância 5 e peso 0" time="0.000116667">
+        </testcase>
+        <testcase classname="tests/unit/frete.test.ts" name="calcularFrete &gt; rejeita distância -1 e peso 2" time="0.000077331">
+        </testcase>
+        <testcase classname="tests/unit/frete.test.ts" name="prazoEstimadoHoras &gt; entrega expressa tem prazo menor" time="0.000131903">
+        </testcase>
+        <testcase classname="tests/unit/frete.test.ts" name="arredondar &gt; mantém duas casas decimais em valores de frete" time="0.000120033">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/memoryRepository.test.ts" timestamp="2026-12-06T14:31:14.619Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.005376138">
+        <testcase classname="tests/unit/memoryRepository.test.ts" name="MemoryRepository &gt; gera ids únicos com prefixo" time="0.002730098">
+        </testcase>
+        <testcase classname="tests/unit/memoryRepository.test.ts" name="MemoryRepository &gt; salva, busca e conta itens" time="0.000312957">
+        </testcase>
+        <testcase classname="tests/unit/memoryRepository.test.ts" name="MemoryRepository &gt; sobrescreve item com mesmo id" time="0.000145276">
+        </testcase>
+        <testcase classname="tests/unit/memoryRepository.test.ts" name="MemoryRepository &gt; filtra na listagem" time="0.000284753">
+        </testcase>
+        <testcase classname="tests/unit/memoryRepository.test.ts" name="MemoryRepository &gt; remove e limpa" time="0.000289537">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/pedidoService.isolado.test.ts" timestamp="2026-12-06T14:31:14.620Z" hostname="vm" tests="3" failures="0" errors="0" skipped="0" time="0.006061133">
+        <testcase classname="tests/unit/pedidoService.isolado.test.ts" name="PedidoService isolado com dublês &gt; consulta o cliente antes de criar o pedido" time="0.003187072">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.isolado.test.ts" name="PedidoService isolado com dublês &gt; delega a regra de capacidade ao EntregadorService com o peso do pedido" time="0.00078044">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.isolado.test.ts" name="PedidoService isolado com dublês &gt; não altera o pedido quando a regra de capacidade recusa" time="0.000536157">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/pedidoService.test.ts" timestamp="2026-12-06T14:31:14.620Z" hostname="vm" tests="10" failures="0" errors="0" skipped="0" time="0.015587881">
+        <testcase classname="tests/unit/pedidoService.test.ts" name="PedidoService &gt; cria pedido pendente com frete calculado e histórico" time="0.003458039">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.test.ts" name="PedidoService &gt; assume prioridade normal" time="0.000211423">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.test.ts" name="PedidoService &gt; não cria pedido para cliente inexistente" time="0.00031857">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.test.ts" name="PedidoService &gt; percorre o fluxo completo até a entrega" time="0.000984895">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.test.ts" name="PedidoService &gt; impede concluir pedido que não saiu para entrega" time="0.000772394">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.test.ts" name="PedidoService &gt; impede alterar pedido finalizado" time="0.000246928">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.test.ts" name="PedidoService &gt; registra o motivo do cancelamento" time="0.000639241">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.test.ts" name="PedidoService &gt; devolve pedido para a fila ao desatribuir" time="0.000218714">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.test.ts" name="PedidoService &gt; respeita a capacidade do entregador" time="0.000176804">
+        </testcase>
+        <testcase classname="tests/unit/pedidoService.test.ts" name="PedidoService &gt; filtra por status, cliente e entregador" time="0.006556596">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/relatorioService.test.ts" timestamp="2026-12-06T14:31:14.622Z" hostname="vm" tests="3" failures="0" errors="0" skipped="0" time="0.004753855">
+        <testcase classname="tests/unit/relatorioService.test.ts" name="RelatorioService &gt; resume lista vazia sem dividir por zero" time="0.001785367">
+        </testcase>
+        <testcase classname="tests/unit/relatorioService.test.ts" name="RelatorioService &gt; calcula faturamento, ticket médio e taxa de entrega" time="0.001154781">
+        </testcase>
+        <testcase classname="tests/unit/relatorioService.test.ts" name="RelatorioService &gt; ordena entregadores por entregas concluídas" time="0.000384254">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/schemas.test.ts" timestamp="2026-12-06T14:31:14.622Z" hostname="vm" tests="3" failures="0" errors="0" skipped="0" time="0.007957601">
+        <testcase classname="tests/unit/schemas.test.ts" name="validação de entrada &gt; retorna os dados válidos" time="0.003373032">
+        </testcase>
+        <testcase classname="tests/unit/schemas.test.ts" name="validação de entrada &gt; lista todos os problemas encontrados" time="0.002038005">
+        </testcase>
+        <testcase classname="tests/unit/schemas.test.ts" name="validação de entrada &gt; identifica corpo ausente" time="0.000558551">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/status.test.ts" timestamp="2026-12-06T14:31:14.625Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.004440365">
+        <testcase classname="tests/unit/status.test.ts" name="máquina de estados do pedido &gt; permite o fluxo feliz completo" time="0.001755274">
+        </testcase>
+        <testcase classname="tests/unit/status.test.ts" name="máquina de estados do pedido &gt; bloqueia pular etapas" time="0.000223399">
+        </testcase>
+        <testcase classname="tests/unit/status.test.ts" name="máquina de estados do pedido &gt; não permite cancelar pedido em rota" time="0.00009594">
+        </testcase>
+        <testcase classname="tests/unit/status.test.ts" name="máquina de estados do pedido &gt; identifica status finais" time="0.000127963">
+        </testcase>
+        <testcase classname="tests/unit/status.test.ts" name="máquina de estados do pedido &gt; retorna cópia dos próximos status" time="0.000651782">
+        </testcase>
+    </testsuite>
+</testsuites>
