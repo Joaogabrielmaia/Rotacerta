@@ -3,7 +3,7 @@ source "$(dirname "$0")/lib.sh"
 exigir RENDER_DEPLOY_HOOK_URL DOCKER_REPOSITORY
 
 imagem="docker.io/$DOCKER_REPOSITORY:$(versao)"
-img_url=$(node -p "encodeURIComponent(process.argv[1])" "$imagem")
+img_url=$(urlencode "$imagem")
 separador="&"
 [[ "$RENDER_DEPLOY_HOOK_URL" == *\?* ]] || separador="?"
 

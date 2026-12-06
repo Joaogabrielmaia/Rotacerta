@@ -1,5 +1,4 @@
 node_modules
-dist
 reports
 coverage
 .git
@@ -10,3 +9,4 @@ acceptance
 *.tar.gz
 *.tgz
 *.md
+src

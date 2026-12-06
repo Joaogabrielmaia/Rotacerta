@@ -11,6 +11,24 @@ exigir() {
   done
 }
 
-versao() { echo "${APP_VERSION:-$(node -p "require('./package.json').version")-local}"; }
+versao() {
+  if [[ -n "${APP_VERSION:-}" ]]; then
+    echo "$APP_VERSION"
+  else
+    echo "$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' package.json | head -1)-local"
+  fi
+}
+
+urlencode() {
+  local texto="$1" saida="" c i
+  for (( i = 0; i < ${#texto}; i++ )); do
+    c="${texto:i:1}"
+    case "$c" in
+      [a-zA-Z0-9.~_-]) saida+="$c" ;;
+      *) saida+=$(printf '%%%02X' "'$c") ;;
+    esac
+  done
+  echo "$saida"
+}
 
 imagem_local() { echo "rotacerta:$(versao)"; }
