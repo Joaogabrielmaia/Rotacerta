@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RotaCerta · Painel de entregas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>RotaCerta</h1>
+    <span id="versao" class="versao"></span>
+  </header>
+
+  <main>
+    <section class="cards" id="resumo"></section>
+
+    <section class="grid">
+      <form id="form-pedido" class="painel">
+        <h2>Novo pedido</h2>
+        <label>Cliente <select name="clienteId" required></select></label>
+        <label>Descrição <input name="descricao" required minlength="3"></label>
+        <div class="linha">
+          <label>Peso (kg) <input name="pesoKg" type="number" step="0.1" min="0.1" required></label>
+          <label>Distância (km) <input name="distanciaKm" type="number" step="0.1" min="0.1" required></label>
+        </div>
+        <label>Prioridade
+          <select name="prioridade">
+            <option value="NORMAL">Normal</option>
+            <option value="EXPRESSA">Expressa</option>
+          </select>
+        </label>
+        <p id="simulacao" class="simulacao"></p>
+        <button type="submit">Criar pedido</button>
+        <p id="mensagem" role="status"></p>
+      </form>
+
+      <div class="painel">
+        <div class="titulo-tabela">
+          <h2>Pedidos</h2>
+          <select id="filtro-status" aria-label="Filtrar por status">
+            <option value="">Todos</option>
+            <option>PENDENTE</option><option>ATRIBUIDO</option><option>EM_ROTA</option>
+            <option>ENTREGUE</option><option>CANCELADO</option>
+          </select>
+        </div>
+        <table>
+          <thead><tr><th>Pedido</th><th>Peso</th><th>Frete</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="pedidos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
