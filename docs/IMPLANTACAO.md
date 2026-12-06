@@ -6,7 +6,7 @@ Como colocar o pipeline para rodar do zero, usando apenas serviços gratuitos.
 
 | Peça | Serviço | Custo |
 | --- | --- | --- |
-| Repositório | GitHub (`Joaogabrielmaia/rotacerta`) | grátis |
+| Repositório | GitHub (`Joaogabrielmaia/Rotacerta`) | grátis |
 | Servidor de CI/CD | TeamCity On-Premises (Docker) ou TeamCity Cloud | grátis / trial |
 | Registro de imagens | Docker Hub (`joaogabrielmaia/rotacerta`) | grátis |
 | Hospedagem | Render, Web Service plano Free | grátis |
@@ -14,7 +14,7 @@ Como colocar o pipeline para rodar do zero, usando apenas serviços gratuitos.
 ## 1. GitHub
 
 ```bash
-git remote add origin https://github.com/Joaogabrielmaia/rotacerta.git
+git remote add origin https://github.com/Joaogabrielmaia/Rotacerta.git
 git push -u origin main --tags
 ```
 
@@ -28,12 +28,15 @@ Gere um *fine-grained token* com permissão **Contents: read and write** e **Com
 
 ```bash
 npm ci && npm run build
-docker build -t joaogabrielmaia/rotacerta:latest .
+docker build --build-arg APP_VERSION=1.0.0 --build-arg GIT_COMMIT=$(git rev-parse --short HEAD) \
+  -t joaogabrielmaia/rotacerta:1.0.0 -t joaogabrielmaia/rotacerta:latest .
 docker login -u joaogabrielmaia
-docker push joaogabrielmaia/rotacerta:latest
+docker push joaogabrielmaia/rotacerta --all-tags
 ```
 
 A imagem não compila o código: ela copia o `dist/` já gerado. No pipeline, esse `dist/` vem do artefato da etapa de commit.
+
+Sem `--build-arg APP_VERSION`, a imagem sai com a versão `dev`. Esta primeira publicação é a baseline de arranque 1.0.0, feita à mão porque o Render precisa de uma imagem existente para criar o serviço. Por isso o rótulo `dist-sha256` dela fica `local`. Todas as versões seguintes (1.0.N) saem só do pipeline, com o hash preenchido pelo `ci/build-image.sh`. A evidência desta publicação está em `evidencias/teamcity/01-primeira-imagem.txt`.
 
 ## 3. Render
 
@@ -44,7 +47,12 @@ A imagem não compila o código: ela copia o `dist/` já gerado. No pipeline, es
 
 O arquivo `render.yaml` descreve o mesmo serviço, caso prefiram criar via *Blueprint*. Nesse caso, deixe o auto-sync do Blueprint desligado: ele aponta para `:latest` e poderia sobrescrever a versão implantada pelo pipeline.
 
-## 4. TeamCity
+## 4. GitHub: proteção da main e baseline
+
+1. *Settings → Branches → Add branch ruleset* (ou *Add rule*) para `main`: exigir pull request antes do merge, bloquear force-push e exclusão. Para exigir aprovação de um colega, os integrantes precisam ser colaboradores do repositório; sem isso, deixe o número de aprovações em 0, ou ninguém consegue fazer merge.
+2. *Releases → Draft a new release*: tag `v1.0.0`, alvo no commit `2b6add8` (linha de base 1.0.0).
+
+## 5. TeamCity
 
 ### Opção A — servidor local (Linux)
 
@@ -80,13 +88,13 @@ Eles ficam fora do repositório e são herdados pelo projeto.
 ### Importar o pipeline
 
 1. *Administration › Projects › Create project › From a repository URL*.
-2. URL `https://github.com/Joaogabrielmaia/rotacerta.git`, usuário e token do GitHub.
+2. URL `https://github.com/Joaogabrielmaia/Rotacerta.git`, usuário e token do GitHub.
 3. O TeamCity detecta `.teamcity/settings.kts`: escolha **Import settings from .teamcity/settings.kts and enable synchronization**.
 4. As quatro configurações aparecem: **01 · Etapa de Commit**, **02 · Teste de Aceitação**, **03 · Lançamento** e **04 · Rollback**.
 
 A partir daí, qualquer alteração no pipeline é feita no `settings.kts` e entra pela própria `main`.
 
-## 5. Validar
+## 6. Validar
 
 ```bash
 git commit --allow-empty -m "chore: dispara pipeline"
@@ -100,11 +108,11 @@ No TeamCity, abra **03 · Lançamento › Build Chains**: as três etapas rodam 
 - `https://rotacerta.onrender.com/health` mostra `"versao":"1.0.N"`;
 - a tag `v1.0.N` é criada no GitHub.
 
-## 6. Registrar as evidências
+## 7. Registrar as evidências
 
 Salve em `evidencias/teamcity/` os prints da Build Chain verde, da aba Tests, das abas Cobertura e Aceitação, do log do smoke test, do Docker Hub com a tag `1.0.N`, do `/health` público e da tag `v1.0.N` no GitHub. Esses arquivos fecham o marco M5 do plano.
 
-## 7. Testar o rollback
+## 8. Testar o rollback
 
 Rode **04 · Rollback** informando uma versão anterior, confirme no `/health` que ela voltou e depois rode o Lançamento de novo (ou faça um commit) para restaurar a última versão. Salve o log em `evidencias/teamcity/`.
 

@@ -2,7 +2,11 @@
 
 Arquivos gerados por `ci/coletar-evidencias.sh` a partir de um clone limpo do repositório.
 
-**Escopo:** execução **local** das etapas de commit e aceitação. Estes arquivos não substituem a execução no TeamCity nem a implantação no Render. As evidências desses dois pontos (prints da Build Chain, do Docker Hub e do `/health` em produção) entram em `evidencias/teamcity/` depois da primeira execução real.
+**Escopo:** execução **local** das etapas de commit e aceitação. Estes arquivos não substituem a execução no TeamCity nem a implantação no Render. As evidências de execução real ficam em `evidencias/teamcity/`:
+
+| Arquivo | O que comprova |
+| --- | --- |
+| `teamcity/01-primeira-imagem.txt` | Baseline de arranque 1.0.0: imagem construída e testada (`/health` UP, versão 1.0.0) e publicada no Docker Hub com as tags `1.0.0` e `latest`. Feita manualmente, fora do pipeline; por isso o rótulo `dist-sha256` é `local` |
 
 | Arquivo | O que comprova |
 | --- | --- |
