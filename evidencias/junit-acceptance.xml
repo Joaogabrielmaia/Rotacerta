@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<testsuite name="Cucumber" time="1.087" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-06T14:37:48.605Z">
-  <testcase classname="Cálculo de frete" name="Simulação de frete - #1.1" time="0.029">
+<testsuite name="Cucumber" time="1.914" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-06T16:02:59.316Z">
+  <testcase classname="Cálculo de frete" name="Simulação de frete - #1.1" time="0.032">
     <system-out><![CDATA[Quando eu simulo o frete de 3 kg para 10 km com prioridade "NORMAL".........passed
 Então o valor do frete deve ser R$ 20.00....................................passed
 E o prazo estimado deve ser de 5 horas......................................passed]]></system-out>
@@ -10,17 +10,17 @@ E o prazo estimado deve ser de 5 horas......................................pass
 Então o valor do frete deve ser R$ 30.00....................................passed
 E o prazo estimado deve ser de 2 horas......................................passed]]></system-out>
   </testcase>
-  <testcase classname="Cálculo de frete" name="Simulação de frete - #1.3" time="0.003">
+  <testcase classname="Cálculo de frete" name="Simulação de frete - #1.3" time="0.004">
     <system-out><![CDATA[Quando eu simulo o frete de 15 kg para 10 km com prioridade "NORMAL"........passed
 Então o valor do frete deve ser R$ 29.00....................................passed
 E o prazo estimado deve ser de 5 horas......................................passed]]></system-out>
   </testcase>
-  <testcase classname="Cálculo de frete" name="Simulação de frete - #1.4" time="0.003">
+  <testcase classname="Cálculo de frete" name="Simulação de frete - #1.4" time="0.009">
     <system-out><![CDATA[Quando eu simulo o frete de 1 kg para 0.5 km com prioridade "NORMAL"........passed
 Então o valor do frete deve ser R$ 10.00....................................passed
 E o prazo estimado deve ser de 5 horas......................................passed]]></system-out>
   </testcase>
-  <testcase classname="Ciclo de vida de uma entrega" name="Pedido entregue do início ao fim" time="0.023">
+  <testcase classname="Ciclo de vida de uma entrega" name="Pedido entregue do início ao fim" time="0.028">
     <system-out><![CDATA[Dado que existe um cliente cadastrado em "Betim"............................passed
 E que existe um entregador de "MOTO" disponível.............................passed
 Quando eu registro um pedido de 3 kg para 12 km com prioridade "NORMAL".....passed
@@ -31,7 +31,7 @@ Então o pedido deve estar com status "ENTREGUE".............................pas
 E o histórico deve conter as etapas "PENDENTE, ATRIBUIDO, EM_ROTA, ENTREGUE"..passed
 E o faturamento do resumo deve incluir o frete do pedido....................passed]]></system-out>
   </testcase>
-  <testcase classname="Ciclo de vida de uma entrega" name="Carga acima da capacidade do veículo" time="0.011">
+  <testcase classname="Ciclo de vida de uma entrega" name="Carga acima da capacidade do veículo" time="0.013">
     <system-out><![CDATA[Dado que existe um cliente cadastrado em "Betim"............................passed
 E que existe um entregador de "MOTO" disponível.............................passed
 Quando eu registro um pedido de 35 kg para 5 km com prioridade "NORMAL".....passed
@@ -39,7 +39,7 @@ E tento atribuir o pedido ao entregador.....................................pass
 Então a operação deve ser recusada com status 422...........................passed
 E o pedido deve estar com status "PENDENTE".................................passed]]></system-out>
   </testcase>
-  <testcase classname="Ciclo de vida de uma entrega" name="Pedido cancelado não pode mais sair para entrega" time="0.019">
+  <testcase classname="Ciclo de vida de uma entrega" name="Pedido cancelado não pode mais sair para entrega" time="0.023">
     <system-out><![CDATA[Dado que existe um cliente cadastrado em "Betim"............................passed
 E que existe um entregador de "MOTO" disponível.............................passed
 Quando eu registro um pedido de 2 kg para 4 km com prioridade "EXPRESSA"....passed
@@ -48,7 +48,7 @@ E tento atribuir o pedido ao entregador.....................................pass
 Então a operação deve ser recusada com status 422...........................passed
 E o pedido deve estar com status "CANCELADO"................................passed]]></system-out>
   </testcase>
-  <testcase classname="Operação pelo painel web" name="Operador registra um pedido no painel e acompanha até a entrega" time="0.927">
+  <testcase classname="Operação pelo painel web" name="Operador registra um pedido no painel e acompanha até a entrega" time="1.715">
     <system-out><![CDATA[Dado que existe um cliente cadastrado em "Contagem".........................passed
 E que existe um entregador de "CARRO" disponível............................passed
 Quando eu abro o painel no navegador........................................passed
@@ -60,16 +60,16 @@ Quando atribuo o pedido ao entregador pelo painel...........................pass
 E avanço o pedido com "Iniciar rota" e depois com "Concluir"................passed
 Então o pedido aparece na lista com status "ENTREGUE".......................passed]]></system-out>
   </testcase>
-  <testcase classname="Requisitos não funcionais da implantação" name="Serviço disponível e identificando a versão implantada" time="0.001">
+  <testcase classname="Requisitos não funcionais da implantação" name="Serviço disponível e identificando a versão implantada" time="0.003">
     <system-out><![CDATA[Quando eu consulto o endpoint de saúde......................................passed
 Então o serviço deve responder "UP".........................................passed
 E a versão informada deve ser a versão do build.............................passed]]></system-out>
   </testcase>
-  <testcase classname="Requisitos não funcionais da implantação" name="Painel web acessível ao usuário" time="0.002">
+  <testcase classname="Requisitos não funcionais da implantação" name="Painel web acessível ao usuário" time="0.003">
     <system-out><![CDATA[Quando eu acesso a página inicial...........................................passed
 Então devo receber uma página HTML com o título "RotaCerta".................passed]]></system-out>
   </testcase>
-  <testcase classname="Requisitos não funcionais da implantação" name="Tempo de resposta com requisições simultâneas" time="0.027">
+  <testcase classname="Requisitos não funcionais da implantação" name="Tempo de resposta com requisições simultâneas" time="0.032">
     <system-out><![CDATA[Quando eu faço 60 consultas à listagem de pedidos com 6 requisições simultâneas..passed
 Então todas devem responder com sucesso.....................................passed
 E o percentil 95 do tempo de resposta deve ser menor que 500 ms.............passed]]></system-out>

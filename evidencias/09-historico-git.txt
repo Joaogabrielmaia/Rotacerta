@@ -1,3 +1,8 @@
+* ebd4acc 06/12/2026 13:02 joaogabrielmaia docs: PGC v1.2, baseline de arranque 1.0.0 e guia de implantação corrigido
+* ba8c73d 06/12/2026 13:02 joaogabrielmaia fix(ci): fixa Playwright 1.65.2, URL canônica do repositório e TeamCity 2025.07.2
+* 3c3958e 06/12/2026 13:02 joaogabrielmaia chore: licença MIT, fim de linha LF e Dependabot mensal
+* 72c453e 06/12/2026 12:25 joaogabrielmaia docs: evidência da primeira imagem publicada no Docker Hub (auditoria A6)
+* 25c197a 06/12/2026 11:38 joaogabrielmaia docs: evidências atualizadas após as correções (auditoria A5)
 *   0d5649c 06/12/2026 11:37 joaogabrielmaia Merge branch 'fix/auditoria-pipeline'
 |\  
 | * 647285e 06/12/2026 11:37 joaogabrielmaia docs: PGC v1.1 após auditoria interna, modelos de Issue e guias atualizados
