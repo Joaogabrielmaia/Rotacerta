@@ -29,6 +29,7 @@ project {
     params {
         param("versao.base", "1.0")
         param("node.imagem", "node:22-alpine")
+        param("playwright.imagem", "mcr.microsoft.com/playwright:v1.65.2-noble")
         param("env.DOCKERHUB_USER", "joaogabrielmaia")
         param("env.DOCKER_REPOSITORY", "joaogabrielmaia/rotacerta")
         param("env.PRODUCTION_URL", "https://rotacerta.onrender.com")
@@ -175,12 +176,13 @@ object Aceitacao : BuildType({
             scriptContent = "ci/start-container.sh rotacerta-aceitacao %porta.aceitacao%"
         }
         nodeStep(
-            "Testes de aceitação (Cucumber)",
+            "Testes de aceitação (Cucumber + navegador)",
             """
                 npm ci --no-audit --no-fund
                 BASE_URL=http://localhost:%porta.aceitacao% EXPECTED_VERSION=%build.number% npm run test:acceptance
             """.trimIndent(),
-            redeHost = true,
+            imagem = "%playwright.imagem%",
+            parametrosDocker = "--network host --ipc=host",
         )
         script {
             name = "Remover container"
@@ -332,12 +334,17 @@ object Rollback : BuildType({
     }
 })
 
-fun BuildSteps.nodeStep(nome: String, comando: String, redeHost: Boolean = false) {
+fun BuildSteps.nodeStep(
+    nome: String,
+    comando: String,
+    imagem: String = "%node.imagem%",
+    parametrosDocker: String? = null,
+) {
     script {
         name = nome
         scriptContent = comando
-        dockerImage = "%node.imagem%"
+        dockerImage = imagem
         dockerImagePlatform = ScriptBuildStep.ImagePlatform.Linux
-        if (redeHost) dockerRunParameters = "--network host"
+        if (parametrosDocker != null) dockerRunParameters = parametrosDocker
     }
 }

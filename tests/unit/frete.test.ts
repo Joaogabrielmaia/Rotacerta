@@ -35,8 +35,9 @@ describe("prazoEstimadoHoras", () => {
 });
 
 describe("arredondar", () => {
-  it("mantém duas casas decimais", () => {
-    expect(arredondar(10.005 + 0.001)).toBe(10.01);
-    expect(arredondar(3.14159)).toBe(3.14);
+  it("mantém duas casas decimais em valores de frete", () => {
+    expect(arredondar(25.678)).toBe(25.68);
+    expect(arredondar(25.674)).toBe(25.67);
+    expect(arredondar(30)).toBe(30);
   });
 });

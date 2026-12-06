@@ -1,4 +1,5 @@
 # language: pt
+@RF04
 Funcionalidade: Cálculo de frete
   Como cliente
   Quero saber o valor do frete antes de confirmar

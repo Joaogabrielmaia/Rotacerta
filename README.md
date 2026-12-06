@@ -27,20 +27,23 @@ npm ci
 npm run dev          # http://localhost:3000
 ```
 
-Ou com Docker:
+Ou com Docker (a imagem empacota o `dist/` já compilado):
 
 ```bash
+npm run build
 docker compose up --build
 ```
 
 ## Testes
 
 ```bash
-npm run test:unit          # 48 testes, cobertura mínima de 90%
+npm run test:unit          # 51 testes; cobertura mínima de 90% em domain, services, repositories e validation
 npm run test:integration   # 24 testes da API HTTP
 npm run build && npm start # em outro terminal:
-BASE_URL=http://localhost:3000 npm run test:acceptance   # 10 cenários BDD
+BASE_URL=http://localhost:3000 EXPECTED_VERSION=1.0.0 PLAYWRIGHT_CHANNEL=chrome npm run test:acceptance   # 11 cenários BDD
 ```
+
+`EXPECTED_VERSION` é obrigatória: o cenário `@RNF01` confere se a versão no ar é a esperada. O cenário do painel (`@ui`) abre um navegador Chromium; localmente use `PLAYWRIGHT_CHANNEL=chrome` com o Google Chrome instalado. A rastreabilidade entre requisitos e testes está em [`docs/REQUISITOS.md`](docs/REQUISITOS.md).
 
 Para reproduzir o pipeline inteiro na máquina: `ci/pipeline-local.sh`.
 
@@ -55,7 +58,7 @@ commit na main ──► 01 Commit ──► 02 Aceitação ──► 03 Lançam
 ```
 
 - Configuração versionada em [`.teamcity/settings.kts`](.teamcity/settings.kts).
-- A imagem é construída **uma única vez** na etapa de aceitação e a mesma imagem testada é promovida para produção.
+- O código é compilado **uma única vez**, na etapa de commit. A imagem empacota esse mesmo `dist/` (conferido por sha256) e é promovida da aceitação para a produção sem ser reconstruída.
 - Cada build da `main` recebe a versão `1.0.<contador>`, que aparece em `/health`, nos rótulos da imagem e na tag Git criada após o lançamento.
 
 Passo a passo para configurar o TeamCity, o Docker Hub e o Render: [`docs/IMPLANTACAO.md`](docs/IMPLANTACAO.md).
