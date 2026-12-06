@@ -1,0 +1,24 @@
+Evidência: primeira imagem publicada no Docker Hub (auditoria A6)
+Data/hora: 2026-12-06 12:25:50 -03:00
+Commit: 25c197a
+
+== docker image inspect (Id, Size, Labels) ==
+Id:   sha256:dccf719159d52a95f22f7090bdc0f3ec1088c42ab66236b26c03656c8c7868d9
+Size: 257792465 bytes
+Labels:
+{
+  "br.pucminas.rotacerta.dist-sha256": "local",
+  "org.opencontainers.image.description": "RotaCerta - gestão de pedidos e entregas",
+  "org.opencontainers.image.revision": "25c197a",
+  "org.opencontainers.image.source": "https://github.com/Joaogabrielmaia/rotacerta",
+  "org.opencontainers.image.title": "rotacerta",
+  "org.opencontainers.image.version": "1.0.0"
+}
+
+== GET http://localhost:3000/health (passo 5) ==
+{"status":"UP","versao":"1.0.0","commit":"25c197a","ambiente":"production","uptimeSegundos":7}
+
+== docker push joaogabrielmaia/rotacerta --all-tags ==
+The push refers to repository [docker.io/joaogabrielmaia/rotacerta]
+1.0.0: digest: sha256:dccf719159d52a95f22f7090bdc0f3ec1088c42ab66236b26c03656c8c7868d9 size: 856
+latest: digest: sha256:dccf719159d52a95f22f7090bdc0f3ec1088c42ab66236b26c03656c8c7868d9 size: 856
