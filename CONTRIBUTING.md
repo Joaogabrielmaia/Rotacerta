@@ -35,6 +35,10 @@ ci(teamcity): adiciona smoke test após o deploy
 
 Abra uma Issue com o modelo **Solicitação de mudança** ou **Defeito** antes de começar. Mudanças de versão MINOR/MAJOR, no pipeline, na infraestrutura ou em dependências principais passam pelo CCB, e a decisão fica registrada na Issue.
 
+## Atualizações de dependências
+
+O Dependabot abre PRs mensais só para versões MINOR e PATCH. Atualizações MAJOR (por exemplo TypeScript 6 → 7, ou trocar a versão LTS do Node) são propostas por Issue e decididas pelo CCB. Para recusar uma sugestão do Dependabot, comente no PR `@dependabot ignore this major version` (ou `ignore this dependency`) explicando o motivo.
+
 ## Pull requests
 
 1. Atualize sua branch com a `main`.
