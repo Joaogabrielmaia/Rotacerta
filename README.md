@@ -4,6 +4,8 @@ Sistema de gestão de pedidos e entregas: cadastro de clientes e entregadores, c
 
 Projeto do Trabalho Prático de **Gerência de Configuração e Evolução de Software** (PUC Minas) — **Grupo 5 · TeamCity**.
 
+Papéis propostos no PGC, pendentes de confirmação pelo grupo:
+
 | Integrante | Papel no plano de GC |
 | --- | --- |
 | João Gabriel Maia da Costa | Gerente de configuração |
@@ -95,7 +97,8 @@ acceptance/      cenários Gherkin e passos do Cucumber
 ci/              scripts usados pelo pipeline
 .teamcity/       pipeline em Kotlin DSL
 infra/teamcity/  servidor e agente TeamCity via Docker Compose
-docs/            plano de GC e guia de implantação
+docs/            requisitos, implantação, lições aprendidas e plano de GC
+evidencias/      relatórios de execução local (ci/coletar-evidencias.sh)
 ```
 
 ## Convenções

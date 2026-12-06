@@ -2,7 +2,24 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
-## [1.0.0] - 2026-12-06
+## [Não lançado]
+
+### Corrigido (auditoria interna, PGC v1.1)
+- O código passa a ser compilado só na etapa de commit; a imagem empacota o mesmo `dist/`, conferido por sha256 e registrado em rótulo.
+- Requisito de agente e publicação de status no TeamCity pela forma documentada.
+- Número de build com sufixo de branch; versão completa gravada no pacote.
+- `deploy-render.sh` sem dependência de Node no agente.
+- Passo de versão da aceitação falha sem `EXPECTED_VERSION`.
+
+### Adicionado
+- Configuração 04 · Rollback e regra de limpeza de artefatos no TeamCity.
+- Requisitos com IDs, tags nos cenários e matriz requisito × teste.
+- Cenário de aceitação do painel web no navegador (Playwright).
+- Teste de tempo de resposta com requisições simultâneas e percentil 95.
+- Teste de unidade isolado do `PedidoService` com dublês.
+- Evidências locais reproduzíveis (`ci/coletar-evidencias.sh`), lições aprendidas e modelos de Issue.
+
+## [1.0.0] - 2026-12-06 (linha de base; ainda não implantada)
 
 ### Adicionado
 - Cadastro de clientes e entregadores, com capacidade de carga por tipo de veículo.

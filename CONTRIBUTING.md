@@ -21,6 +21,8 @@ Padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/):
 
 Tipos usados: `feat`, `fix`, `test`, `ci`, `build`, `deploy`, `docs`, `refactor`, `chore`.
 
+O corpo do commit cita a Issue tratada (`Refs #12`) ou, na linha de base 1.0.0, o item da auditoria interna (`Auditoria: A3`).
+
 Exemplos:
 
 ```
@@ -28,6 +30,10 @@ feat(pedidos): permite desatribuir entregador
 fix(deps): atualiza zod para 4.x
 ci(teamcity): adiciona smoke test após o deploy
 ```
+
+## Solicitações de mudança
+
+Abra uma Issue com o modelo **Solicitação de mudança** ou **Defeito** antes de começar. Mudanças de versão MINOR/MAJOR, no pipeline, na infraestrutura ou em dependências principais passam pelo CCB, e a decisão fica registrada na Issue.
 
 ## Pull requests
 
@@ -42,6 +48,8 @@ ci(teamcity): adiciona smoke test após o deploy
 [Versionamento semântico](https://semver.org/lang/pt-BR/) `MAJOR.MINOR.PATCH`:
 
 - `MAJOR.MINOR` fica no parâmetro `versao.base` do TeamCity e é alterado por decisão do CCB.
-- `PATCH` é o contador de builds do TeamCity.
+- `PATCH` é o contador de builds do TeamCity. Ele identifica o build da `main` que gerou a release, não se limita a correções e pode pular números, porque o contador é compartilhado com builds de outras branches.
+- Builds de outras branches recebem o sufixo da branch (`1.0.28-feature-painel-web`) e nunca viram release.
+- O `package.json` do repositório guarda a versão base; o build grava a versão completa no `package.json` do artefato.
 - Todo lançamento bem-sucedido cria a tag `vMAJOR.MINOR.PATCH` no repositório e publica a imagem com a mesma tag no Docker Hub.
 - Mudanças relevantes entram no [`CHANGELOG.md`](CHANGELOG.md).
