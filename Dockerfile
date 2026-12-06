@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # A imagem não recompila o código: recebe o dist/ gerado e testado na etapa de commit.
-FROM node:22-alpine
+FROM node:25-alpine
 ARG APP_VERSION=dev
 ARG GIT_COMMIT=local
 ARG DIST_SHA256=local
