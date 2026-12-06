@@ -1,0 +1,33 @@
+
+ RUN  v5.1.2 /tmp/tmp.1vrqGCNzpB/repo
+      Coverage enabled with v8
+
+ ✓ |integration| tests/integration/pedidos.test.ts (9 tests) 162ms
+ ✓ |integration| tests/integration/clientes.test.ts (5 tests) 59ms
+ ✓ |integration| tests/integration/relatorios.test.ts (1 test) 59ms
+ ✓ |integration| tests/integration/entregadores.test.ts (4 tests) 61ms
+ ✓ |integration| tests/integration/health.test.ts (5 tests) 52ms
+ ✓ |unit| tests/unit/pedidoService.test.ts (10 tests) 16ms
+ ✓ |unit| tests/unit/schemas.test.ts (3 tests) 8ms
+ ✓ |unit| tests/unit/entregadorService.test.ts (6 tests) 6ms
+ ✓ |unit| tests/unit/pedidoService.isolado.test.ts (3 tests) 6ms
+ ✓ |unit| tests/unit/memoryRepository.test.ts (5 tests) 5ms
+ ✓ |unit| tests/unit/relatorioService.test.ts (3 tests) 5ms
+ ✓ |unit| tests/unit/frete.test.ts (9 tests) 4ms
+ ✓ |unit| tests/unit/clienteService.test.ts (4 tests) 5ms
+ ✓ |unit| tests/unit/config.test.ts (3 tests) 5ms
+ ✓ |unit| tests/unit/status.test.ts (5 tests) 4ms
+
+ Test Files  15 passed (15)
+      Tests  75 passed (75)
+   Start at  11:31:23
+   Duration  2.92s (import 52%, tests 32%, worker 12%, transform 3%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+
+=============================== Coverage summary ===============================
+Statements   : 91.11% ( 236/259 )
+Branches     : 94.62% ( 88/93 )
+Functions    : 95.5% ( 85/89 )
+Lines        : 91.66% ( 220/240 )
+================================================================================

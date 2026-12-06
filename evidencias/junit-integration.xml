@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="24" failures="0" errors="0" time="0.317426692">
+    <testsuite name="tests/integration/clientes.test.ts" timestamp="2026-12-06T14:31:16.508Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.062435488">
+        <testcase classname="tests/integration/clientes.test.ts" name="/api/clientes &gt; cria e consulta cliente" time="0.038944186">
+        </testcase>
+        <testcase classname="tests/integration/clientes.test.ts" name="/api/clientes &gt; valida os campos obrigatórios" time="0.004575913">
+        </testcase>
+        <testcase classname="tests/integration/clientes.test.ts" name="/api/clientes &gt; retorna 422 para e-mail repetido" time="0.004867504">
+        </testcase>
+        <testcase classname="tests/integration/clientes.test.ts" name="/api/clientes &gt; filtra por cidade e lista pedidos do cliente" time="0.010898042">
+        </testcase>
+        <testcase classname="tests/integration/clientes.test.ts" name="/api/clientes &gt; retorna 404 para cliente inexistente" time="0.001810581">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/entregadores.test.ts" timestamp="2026-12-06T14:31:16.510Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.053091185">
+        <testcase classname="tests/integration/entregadores.test.ts" name="/api/entregadores &gt; cria entregador com capacidade do veículo" time="0.033543635">
+        </testcase>
+        <testcase classname="tests/integration/entregadores.test.ts" name="/api/entregadores &gt; rejeita veículo desconhecido" time="0.003551251">
+        </testcase>
+        <testcase classname="tests/integration/entregadores.test.ts" name="/api/entregadores &gt; desativa entregador e filtra ativos" time="0.009879537">
+        </testcase>
+        <testcase classname="tests/integration/entregadores.test.ts" name="/api/entregadores &gt; valida o corpo do PATCH" time="0.004807522">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/health.test.ts" timestamp="2026-12-06T14:31:16.510Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.044398585">
+        <testcase classname="tests/integration/health.test.ts" name="infraestrutura HTTP &gt; GET /health expõe versão e commit do build" time="0.025071482">
+        </testcase>
+        <testcase classname="tests/integration/health.test.ts" name="infraestrutura HTTP &gt; serve o painel web na raiz" time="0.005781781">
+        </testcase>
+        <testcase classname="tests/integration/health.test.ts" name="infraestrutura HTTP &gt; responde 404 em JSON para rota inexistente" time="0.003110882">
+        </testcase>
+        <testcase classname="tests/integration/health.test.ts" name="infraestrutura HTTP &gt; recusa JSON malformado com 400" time="0.006780807">
+        </testcase>
+        <testcase classname="tests/integration/health.test.ts" name="infraestrutura HTTP &gt; não expõe o header x-powered-by" time="0.002290154">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/pedidos.test.ts" timestamp="2026-12-06T14:31:16.511Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="0.101226839">
+        <testcase classname="tests/integration/pedidos.test.ts" name="/api/pedidos &gt; executa o ciclo de vida completo de uma entrega" time="0.047066796">
+        </testcase>
+        <testcase classname="tests/integration/pedidos.test.ts" name="/api/pedidos &gt; informa os próximos status possíveis" time="0.007599212">
+        </testcase>
+        <testcase classname="tests/integration/pedidos.test.ts" name="/api/pedidos &gt; simula frete sem criar pedido" time="0.005231053">
+        </testcase>
+        <testcase classname="tests/integration/pedidos.test.ts" name="/api/pedidos &gt; retorna 422 em transição inválida" time="0.006037334">
+        </testcase>
+        <testcase classname="tests/integration/pedidos.test.ts" name="/api/pedidos &gt; retorna 422 quando excede a capacidade do veículo" time="0.008934824">
+        </testcase>
+        <testcase classname="tests/integration/pedidos.test.ts" name="/api/pedidos &gt; cancela com motivo obrigatório" time="0.006650254">
+        </testcase>
+        <testcase classname="tests/integration/pedidos.test.ts" name="/api/pedidos &gt; desatribui e devolve o pedido à fila" time="0.00645833">
+        </testcase>
+        <testcase classname="tests/integration/pedidos.test.ts" name="/api/pedidos &gt; filtra por status e valida filtro desconhecido" time="0.007652497">
+        </testcase>
+        <testcase classname="tests/integration/pedidos.test.ts" name="/api/pedidos &gt; retorna 404 para pedido ou cliente inexistente" time="0.003474788">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/relatorios.test.ts" timestamp="2026-12-06T14:31:16.512Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.056274595">
+        <testcase classname="tests/integration/relatorios.test.ts" name="/api/relatorios &gt; consolida o resumo operacional após entregas" time="0.055102257">
+        </testcase>
+    </testsuite>
+</testsuites>

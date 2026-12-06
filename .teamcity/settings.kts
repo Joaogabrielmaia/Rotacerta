@@ -10,10 +10,10 @@ import jetbrains.buildServer.configs.kotlin.projectFeatures.buildReportTab
 import jetbrains.buildServer.configs.kotlin.triggers.vcs
 import jetbrains.buildServer.configs.kotlin.vcs.GitVcsRoot
 
-// Pipeline RotaCerta: 01 Commit -> 02 Aceitação -> 03 Lançamento.
+// Pipeline RotaCerta: 01 Commit -> 02 Aceitação -> 03 Lançamento (+ 04 Rollback manual).
 // Segredos ficam como parâmetros seguros no projeto raiz do servidor TeamCity.
 
-version = "2024.12"
+version = "2025.07"
 
 project {
     description = "Gestão de pedidos e entregas - pipeline de CI/CD"
@@ -23,11 +23,13 @@ project {
     buildType(Commit)
     buildType(Aceitacao)
     buildType(Lancamento)
-    buildTypesOrder = arrayListOf(Commit, Aceitacao, Lancamento)
+    buildType(Rollback)
+    buildTypesOrder = arrayListOf(Commit, Aceitacao, Lancamento, Rollback)
 
     params {
         param("versao.base", "1.0")
         param("node.imagem", "node:22-alpine")
+        param("playwright.imagem", "mcr.microsoft.com/playwright:v1.65.2-noble")
         param("env.DOCKERHUB_USER", "joaogabrielmaia")
         param("env.DOCKER_REPOSITORY", "joaogabrielmaia/rotacerta")
         param("env.PRODUCTION_URL", "https://rotacerta.onrender.com")
@@ -43,6 +45,13 @@ project {
             id = "RELATORIO_ACEITACAO"
             title = "Aceitação"
             startPage = "aceitacao.html"
+        }
+    }
+
+    cleanup {
+        baseRule {
+            artifacts(builds = 30)
+            preventDependencyCleanup = true
         }
     }
 }
@@ -66,6 +75,7 @@ object Commit : BuildType({
 
     artifactRules = """
         rotacerta-dist.tgz
+        rotacerta-dist.tgz.sha256
         reports/coverage => cobertura.zip
         reports/junit-*.xml => relatorios-testes
     """.trimIndent()
@@ -81,13 +91,24 @@ object Commit : BuildType({
     }
 
     steps {
+        script {
+            name = "Número do build"
+            scriptContent = "ci/build-number.sh %teamcity.build.branch.is_default% %build.number% %teamcity.build.branch%"
+        }
         nodeStep("Instalar dependências", "npm ci --no-audit --no-fund")
         nodeStep("Análise estática (ESLint)", "npm run lint")
         nodeStep("Auditoria de dependências", "npm audit --omit=dev --audit-level=high")
         nodeStep("Compilação (build)", "npm run build")
         nodeStep("Testes de unidade", "VITEST_PROJECT=unit npx vitest run --project unit --coverage")
         nodeStep("Testes de integração", "VITEST_PROJECT=integration npx vitest run --project integration")
-        nodeStep("Empacotar artefato", "tar -czf rotacerta-dist.tgz dist public package.json package-lock.json")
+        nodeStep(
+            "Empacotar artefato",
+            """
+                npm pkg set version="${'$'}(cat build-number.txt)"
+                tar -czf rotacerta-dist.tgz dist public package.json package-lock.json
+                sha256sum rotacerta-dist.tgz | tee rotacerta-dist.tgz.sha256
+            """.trimIndent(),
+        )
     }
 
     triggers {
@@ -108,9 +129,7 @@ object Commit : BuildType({
             vcsRootExtId = "${RepositorioGitHub.id}"
             publisher = github {
                 githubUrl = "https://api.github.com"
-                authType = personalToken {
-                    token = "%github.token%"
-                }
+                authType = vcsRoot()
             }
         }
         perfmon {}
@@ -122,12 +141,13 @@ object Commit : BuildType({
 
     requirements {
         exists("docker.server.version")
+        contains("teamcity.agent.jvm.os.name", "Linux")
     }
 })
 
 object Aceitacao : BuildType({
     name = "02 · Teste de Aceitação"
-    description = "Constrói a imagem candidata e roda os cenários BDD contra o container"
+    description = "Empacota o dist/ aprovado no commit em uma imagem e roda os cenários BDD contra o container"
     buildNumberPattern = "${Commit.depParamRefs.buildNumber}"
 
     artifactRules = """
@@ -148,20 +168,21 @@ object Aceitacao : BuildType({
 
     steps {
         script {
-            name = "Construir imagem Docker"
-            scriptContent = "ci/build-image.sh"
+            name = "Construir imagem Docker com o dist/ da etapa de commit"
+            scriptContent = "ci/build-image.sh rotacerta-dist.tgz"
         }
         script {
             name = "Subir container de aceitação"
             scriptContent = "ci/start-container.sh rotacerta-aceitacao %porta.aceitacao%"
         }
         nodeStep(
-            "Testes de aceitação (Cucumber)",
+            "Testes de aceitação (Cucumber + navegador)",
             """
                 npm ci --no-audit --no-fund
                 BASE_URL=http://localhost:%porta.aceitacao% EXPECTED_VERSION=%build.number% npm run test:acceptance
             """.trimIndent(),
-            redeHost = true,
+            imagem = "%playwright.imagem%",
+            parametrosDocker = "--network host --ipc=host",
         )
         script {
             name = "Remover container"
@@ -175,8 +196,16 @@ object Aceitacao : BuildType({
     }
 
     dependencies {
-        snapshot(Commit) {
-            onDependencyFailure = FailureAction.FAIL_TO_START
+        dependency(Commit) {
+            snapshot {
+                onDependencyFailure = FailureAction.FAIL_TO_START
+            }
+            artifacts {
+                artifactRules = """
+                    rotacerta-dist.tgz
+                    rotacerta-dist.tgz.sha256
+                """.trimIndent()
+            }
         }
     }
 
@@ -193,7 +222,7 @@ object Aceitacao : BuildType({
 
     requirements {
         exists("docker.server.version")
-        equals("teamcity.agent.jvm.os.family", "Linux")
+        contains("teamcity.agent.jvm.os.name", "Linux")
     }
 })
 
@@ -261,15 +290,61 @@ object Lancamento : BuildType({
 
     requirements {
         exists("docker.server.version")
+        contains("teamcity.agent.jvm.os.name", "Linux")
     }
 })
 
-fun BuildSteps.nodeStep(nome: String, comando: String, redeHost: Boolean = false) {
+object Rollback : BuildType({
+    name = "04 · Rollback"
+    description = "Reimplanta no Render uma versão já publicada no Docker Hub"
+    type = BuildTypeSettings.Type.DEPLOYMENT
+    maxRunningBuilds = 1
+    enablePersonalBuilds = false
+    buildNumberPattern = "rollback-%env.APP_VERSION%-%build.counter%"
+
+    vcs {
+        root(RepositorioGitHub)
+    }
+
+    params {
+        text(
+            "env.APP_VERSION",
+            "",
+            label = "Versão a restaurar",
+            description = "Tag já publicada no Docker Hub, por exemplo 1.0.12",
+            display = ParameterDisplay.PROMPT,
+            regex = """^\d+\.\d+\.\d+${'$'}""",
+            validationMessage = "Use o formato 1.0.N",
+        )
+    }
+
+    steps {
+        script {
+            name = "Implantar versão anterior no Render"
+            scriptContent = "ci/deploy-render.sh"
+        }
+        script {
+            name = "Smoke test em produção"
+            scriptContent = "ci/smoke-test.sh"
+        }
+    }
+
+    requirements {
+        contains("teamcity.agent.jvm.os.name", "Linux")
+    }
+})
+
+fun BuildSteps.nodeStep(
+    nome: String,
+    comando: String,
+    imagem: String = "%node.imagem%",
+    parametrosDocker: String? = null,
+) {
     script {
         name = nome
         scriptContent = comando
-        dockerImage = "%node.imagem%"
+        dockerImage = imagem
         dockerImagePlatform = ScriptBuildStep.ImagePlatform.Linux
-        if (redeHost) dockerRunParameters = "--network host"
+        if (parametrosDocker != null) dockerRunParameters = parametrosDocker
     }
 }
