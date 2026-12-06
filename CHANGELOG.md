@@ -4,6 +4,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+### Adicionado (PGC v1.4)
+- Pipeline executado no TeamCity Cloud: versões 1.0.1, 1.0.3 e 1.0.5 construídas, testadas e implantadas pelo pipeline; 1.0.3 e 1.0.5 disparadas pelo merge na `main`.
+- PGC v1.4 no modelo SBC (PDF e fonte LaTeX em `docs/pgc/`).
+- Slides da apresentação em `docs/apresentacao/`.
+- README reescrito como relatório, com prints em `docs/img/`.
+
+### Corrigido
+- Helper dos passos Node do Kotlin DSL em `object`, para o DSL compilar no servidor (PR #6).
+
 ### Corrigido (auditoria interna, PGC v1.1)
 - O código passa a ser compilado só na etapa de commit; a imagem empacota o mesmo `dist/`, conferido por sha256 e registrado em rótulo.
 - Requisito de agente e publicação de status no TeamCity pela forma documentada.

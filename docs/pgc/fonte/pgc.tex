@@ -1,0 +1,538 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tabularx,booktabs,array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+\setlist{itemsep=1pt,topsep=3pt}
+\urlstyle{same}
+\newcommand{\ic}[1]{\texttt{\small #1}}
+\newenvironment{tabela}[2]{\begin{table}[H]\centering\caption{#1}\label{#2}\small}{\end{table}}
+
+\sloppy
+\raggedbottom
+\renewcommand{\tablename}{Tabela}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\refname}{Referências}
+\renewcommand{\contentsname}{Sumário}
+
+\title{Plano de Gerenciamento de Configuração do RotaCerta\\(PGC-RC-001, versão 1.4)}
+
+\author{João Gabriel Maia da Costa\inst{1}, João Vitor Santana Lopes\inst{1},\\
+João Vitor Tolentino\inst{1}, Lucas Alves Resende\inst{1},\\
+Pedro Maia da Costa Silva\inst{1}, Lorran Pedro Avelar Xavier\inst{1}}
+
+\address{Instituto de Ciências Exatas e Informática\\
+Pontifícia Universidade Católica de Minas Gerais (PUC Minas)\\
+Belo Horizonte -- MG -- Brasil
+\email{joaogabrielmaia092@gmail.com \quad (Grupo 5 · TeamCity)}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document is the Configuration Management Plan of RotaCerta, a web system for managing
+deliveries, written by Group 5 for the course Software Configuration Management and Evolution.
+It follows the RUP template and defines the configuration items, the branching and versioning
+rules, change control, status accounting and audits. It also describes the TeamCity deployment
+pipeline (commit, acceptance and release stages) and records its real execution: a merge into
+\texttt{main} automatically took version 1.0.3 to production on Render in about three minutes.
+\end{abstract}
+
+\begin{resumo}
+Este documento é o Plano de Gerenciamento de Configuração do RotaCerta, um sistema web de gestão
+de entregas desenvolvido pelo Grupo 5 na disciplina Gerência de Configuração e Evolução de
+Software. Ele segue o modelo do RUP e define os itens de configuração, as regras de branches e de
+versionamento, o controle de mudanças, o registro de status e as auditorias. Também descreve o
+pipeline de implantação no TeamCity (etapas de commit, aceitação e lançamento) e registra sua
+execução real: um merge na \texttt{main} levou a versão 1.0.3 à produção no Render em cerca de
+três minutos, sem intervenção manual.
+\end{resumo}
+
+\section*{Histórico da revisão}
+
+\begin{tabela}{Histórico da revisão do plano}{tab:hist}
+\begin{tabularx}{\linewidth}{@{}lcL@{}}
+\toprule
+Data & Versão & Descrição \\
+\midrule
+06/12/2026 & 1.0 & Elaboração do plano para a linha de base 1.0.0. \\
+06/12/2026 & 1.1 & Revisão após auditoria interna: situação de cada prática, estratégia de testes, rastreabilidade, compilação única, rollback e versionamento por branch. \\
+06/12/2026 & 1.2 & Publicação no GitHub: baseline de arranque 1.0.0, licença MIT, Dependabot e fim de linha LF. \\
+06/12/2026 & 1.3 & Proteção da \texttt{main}, tag v1.0.0 e serviço criado no Render. \\
+06/12/2026 & 1.4 & Pipeline executado no TeamCity Cloud; disparo automático por commit na \texttt{main} comprovado; versões 1.0.1, 1.0.3 e 1.0.5 implantadas pelo pipeline; documento migrado para o modelo SBC. \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+Autor de todas as revisões: João Gabriel Maia da Costa (Gerente de Configuração).
+
+\section{Introdução}
+
+Este plano define como o Grupo 5 identifica, controla, registra e audita a configuração do
+RotaCerta durante todo o seu ciclo de vida: quem faz o quê, quais ferramentas são usadas, como as
+mudanças são aprovadas e como cada versão percorre o pipeline até chegar aos usuários.
+
+Cada prática traz sua situação: \textbf{Implementado} (existe e foi verificado),
+\textbf{Configurado} (existe no repositório, mas ainda não foi executado) ou \textbf{Planejado}
+(será adotado num marco indicado). A consolidação está na Tabela~\ref{tab:situacao}.
+
+\subsection{Objetivo}
+
+Estabelecer um padrão único de Gerência de Configuração de Software (GCS) que garanta que:
+\begin{itemize}
+\item toda alteração seja rastreável até a solicitação que a originou, aos testes que a verificam e ao build que a entregou;
+\item a versão em produção possa ser reproduzida a partir do repositório a qualquer momento;
+\item nenhuma versão chegue aos usuários sem passar por build e por testes de unidade, integração e aceitação automatizados;
+\item o processo de entrega seja repetível e automatizado, seguindo os princípios de DevOps \cite{humble2010}.
+\end{itemize}
+
+\subsection{Escopo}
+
+O plano vale para os seis integrantes do grupo e cobre o código da API e do painel web, os testes
+automatizados, a definição do pipeline e seus scripts, os arquivos de empacotamento (Docker) e de
+implantação (Render), as dependências de terceiros e a documentação, incluindo este plano. Os
+serviços gratuitos usados (GitHub, Docker Hub, Render e TeamCity Cloud) são tratados como
+fornecedores externos na Seção~\ref{sec:fornecedor}.
+
+O RotaCerta cadastra clientes e entregadores, calcula frete, controla o ciclo de vida do pedido e
+mostra indicadores operacionais. A linha de base atual tem 21 arquivos de código-fonte, 9 classes
+e mais de 40 funções e métodos, verificados por 86 casos de teste automatizados: 51 de unidade, 24
+de integração e 11 cenários de aceitação.
+
+\subsection{Definições, acrônimos e abreviações}
+
+\begin{tabela}{Glossário}{tab:glossario}
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}L@{}}
+\toprule
+Termo & Descrição \\
+\midrule
+GCS & Gerência de Configuração de Software. \\
+IC & Item de configuração: artefato sob controle de versão e de mudança. \\
+Baseline & Conjunto aprovado e identificado de versões de ICs; só muda por processo formal. \\
+CCB & \emph{Change Control Board}, comitê que aprova mudanças de maior impacto. \\
+Implantação contínua & Todo build da \texttt{main} aprovado pelas etapas automáticas vai para produção sem decisão manual. \\
+Pipeline de implantação & Sequência automatizada de etapas que leva uma revisão do repositório até a produção. \\
+Dependência \emph{snapshot} & Vínculo do TeamCity que faz etapas encadeadas usarem a mesma revisão, em ordem. \\
+Kotlin DSL & Linguagem que versiona a configuração do TeamCity em \ic{.teamcity/settings.kts}. \\
+Gherkin & Formato dos cenários de aceitação (Dado, Quando, Então). \\
+\emph{Smoke test} & Verificação rápida, após a implantação, de que o sistema está no ar com a versão esperada. \\
+SemVer & Versionamento semântico MAJOR.MINOR.PATCH \cite{semver}. \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+\subsection{Visão geral}
+
+A Seção~\ref{sec:gcs} apresenta organização, ferramentas, ambientes, pipeline e testes. A
+Seção~\ref{sec:programa} trata da identificação dos itens, baselines, rastreabilidade, controle de
+mudanças, release e auditorias. As Seções~\ref{sec:marcos} a~\ref{sec:fornecedor} cobrem marcos,
+treinamento e fornecedores, e a Seção~\ref{sec:execucao} registra a execução do pipeline e as
+lições aprendidas. O plano é revisto quando mudam os ICs, a estrutura do repositório, as regras de
+branches e versões, o CCB, as ferramentas ou as etapas do pipeline, ou após uma auditoria.
+
+\section{Gerenciamento de configuração de software}\label{sec:gcs}
+
+\subsection{Organização, responsabilidades e interfaces}
+
+Cada integrante acumula um papel de GC além do desenvolvimento (Tabela~\ref{tab:papeis}).
+
+\begin{tabela}{Papéis e responsabilidades}{tab:papeis}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}p{3.6cm}L@{}}
+\toprule
+Papel & Responsável & Responsabilidades \\
+\midrule
+Gerente de Configuração & João Gabriel Maia da Costa & Mantém o plano e as convenções; administra o repositório; preside o CCB; aprova baselines. \\
+Build e Integração & João Vitor Santana Lopes & Mantém o TeamCity e o \ic{settings.kts}; corrige quebras da etapa de commit. \\
+Testes de Unidade e Integração & João Vitor Tolentino & Mantém as suítes Vitest/Supertest e a meta de cobertura. \\
+Testes de Aceitação & Lucas Alves Resende & Mantém os cenários Gherkin e as tags de requisito; membro do CCB. \\
+Implantação e Infraestrutura & Pedro Maia da Costa Silva & Mantém Dockerfile, Docker Hub e Render; guarda os segredos; executa rollback. \\
+Auditor de Configuração & Lorran Pedro Avelar Xavier & Audita cada baseline: tags, imagens, evidências e CHANGELOG. \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+Decisões, defeitos e solicitações de mudança são registrados como \emph{Issues} no GitHub, com os
+modelos de \ic{.github/ISSUE\_TEMPLATE}. O TeamCity publica o resultado de cada build no commit
+correspondente.
+
+\subsection{Ferramentas}
+
+\begin{tabela}{Ferramentas utilizadas}{tab:ferramentas}
+\begin{tabularx}{\linewidth}{@{}p{4.2cm}p{3.2cm}L@{}}
+\toprule
+Ferramenta & Versão & Uso \\
+\midrule
+Git / GitHub & 2.43 / SaaS & Controle de versão, pull requests, Issues e tags. \\
+TeamCity Cloud & 2027.1 (DSL 2025.07) & Servidor de CI/CD em \ic{rotacerta-g5.teamcity.com}, com agentes Linux hospedados. \\
+Docker & 29.x & Empacotamento da aplicação e execução dos passos do pipeline. \\
+Docker Hub / Render & SaaS / plano gratuito & Registro das imagens / hospedagem em produção. \\
+Node.js / npm & 22 LTS / 10.9 & Execução; dependências travadas no \ic{package-lock.json}. \\
+TypeScript / Express / Zod & 6.0 / 5.3 / 4.6 & Linguagem, framework HTTP e validação de entrada. \\
+Vitest / Supertest & 5.1 / 7.3 & Testes de unidade e integração, cobertura e relatórios JUnit. \\
+Cucumber / Playwright & 13.3 / 1.65.2 & Testes de aceitação em Gherkin, inclusive no navegador. \\
+ESLint, npm audit, shellcheck, hadolint & --- & Análise estática do código, das dependências, dos scripts e do Dockerfile. \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+\subsection{Ambientes e infraestrutura}
+
+Aceitação e produção executam a mesma imagem Docker; só mudam as variáveis de ambiente
+(Tabela~\ref{tab:ambientes}).
+
+\begin{tabela}{Ambientes do projeto}{tab:ambientes}
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}LLp{2.4cm}@{}}
+\toprule
+Ambiente & Onde roda & Como é criado & Situação \\
+\midrule
+Desenvolvimento & Máquina de cada integrante (porta 3000) & \ic{npm run dev} ou \ic{docker compose up} & Implementado \\
+Integração & Agente Linux do TeamCity Cloud & Etapa de commit, a cada push & Implementado \\
+Aceitação & Container efêmero no agente (porta 3100) & Etapa de aceitação, com a imagem candidata & Implementado \\
+Produção & Render, \url{https://rotacerta-6zii.onrender.com} & Etapa de lançamento, via deploy hook & Implementado \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+\begin{itemize}
+\item \textbf{Servidor e agentes:} TeamCity Cloud com agentes Ubuntu 24.04 efêmeros, mantidos pela JetBrains. O repositório também guarda um servidor e um agente locais (\ic{infra/teamcity/docker-compose.yml}, versão 2025.07.2) como alternativa; nesse caso o agente monta o \ic{docker.sock}, o que equivale a acesso de root, e deve rodar em máquina dedicada.
+\item \textbf{Repositório:} \url{https://github.com/Joaogabrielmaia/Rotacerta}, público, licença MIT, fim de linha LF garantido por \ic{.gitattributes}.
+\item \textbf{Imagens:} \ic{docker.io/joaogabrielmaia/rotacerta}, tags \ic{1.0.N} e \ic{latest}.
+\item \textbf{Segredos:} parâmetros do tipo \emph{password} no TeamCity (token do GitHub, token do Docker Hub e deploy hook do Render), mascarados nos logs e nunca versionados.
+\item \textbf{Exposição pública (risco aceito):} a API não tem autenticação. É um projeto acadêmico com dados de exemplo em memória, recriados a cada implantação; autenticação fica como evolução.
+\end{itemize}
+
+\subsection{Pipeline de implantação}
+
+O pipeline é código em \ic{.teamcity/settings.kts} e, portanto, também é um IC. São quatro
+configurações: três encadeadas por dependências \emph{snapshot} e uma de rollback manual
+(Figura~\ref{fig:pipeline} e Tabela~\ref{tab:etapas}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.62\linewidth]{pipeline.png}
+\caption{Pipeline de implantação no TeamCity}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{tabela}{Etapas do pipeline}{tab:etapas}
+\begin{tabularx}{\linewidth}{@{}p{2.3cm}p{3.4cm}L@{}}
+\toprule
+Etapa & Disparo & Passos e saída \\
+\midrule
+01 · Commit & Push em qualquer branch; na \texttt{main}, como parte da cadeia & Número do build, \ic{npm ci}, ESLint, \ic{npm audit}, compilação, 51 testes de unidade (cobertura do núcleo $\geq$ 90\%), 24 de integração. Saída: \ic{rotacerta-dist.tgz} com sha256 e status no commit. \\
+02 · Aceitação & Sucesso da etapa 01 (snapshot e artefato) & Confere o sha256, constrói a imagem com o \ic{dist/} recebido, sobe o container e roda 11 cenários Cucumber. Saída: imagem aprovada e relatório HTML. \\
+03 · Lançamento & Commit na \texttt{main} (VCS trigger com \ic{watchChanges\-In\-Dependencies}) & Publica a imagem no Docker Hub, aciona o deploy hook do Render, roda o smoke test e cria a tag Git. Saída: versão 1.0.N no ar. \\
+04 · Rollback & Manual, com a versão informada & Deploy hook com uma tag já publicada e smoke test. \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+\textbf{Compilação única.} O TypeScript é compilado só na etapa 01. A etapa 02 recebe o pacote
+como artefato, confere o sha256 e o Dockerfile apenas instala as dependências de produção e copia
+esse \ic{dist/}. O hash fica no rótulo \ic{br.pucminas.rotacerta.dist-sha256} da imagem, e o
+digest publicado na etapa 03 é o mesmo da imagem testada na 02. Situação: \textbf{Implementado}
+(Seção~\ref{sec:execucao}).
+
+\subsection{Estratégia de testes}
+
+\begin{tabela}{Níveis de teste}{tab:testes}
+\begin{tabularx}{\linewidth}{@{}p{2.4cm}LL@{}}
+\toprule
+Nível & O que cobre & Decisão \\
+\midrule
+Unidade (51) & Domínio (frete, máquina de estados), serviços, repositório, validação e configuração & Testes sociáveis \cite{fowler2014}; \ic{pedidoService.isolado.test.ts} usa dublês para a colaboração com o EntregadorService. \\
+Integração (24) & HTTP, rotas, validação, serviços e repositório, via Supertest & Componentes reais dentro do processo; sem banco de dados, pois a persistência é em memória. \\
+Aceitação (11) & Cenários pela API e pelo navegador e requisitos não funcionais, contra o container & Gherkin em português com a tag do requisito em cada cenário; desempenho com p95 abaixo de 500~ms. \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+A meta de cobertura (90\% de linhas, funções e comandos; 85\% de ramos) vale para o núcleo
+(\ic{src/domain}, \ic{services}, \ic{repositories} e \ic{validation}), que tem 100\% das linhas
+cobertas pelos testes de unidade. Somando unidade e integração, todo o \ic{src/} tem 91,66\% das
+linhas cobertas.
+
+\section{O programa de gerenciamento de configuração}\label{sec:programa}
+
+\subsection{Identificação da configuração}
+
+\begin{tabela}{Itens de configuração}{tab:ics}
+\begin{tabularx}{\linewidth}{@{}p{3.4cm}Lp{3.4cm}@{}}
+\toprule
+IC & Localização & Responsável \\
+\midrule
+Código da aplicação & \ic{src/} & João Gabriel \\
+Painel web & \ic{public/} & Lorran \\
+Testes de unidade e integração & \ic{tests/}, \ic{vitest.config.ts} & João Vitor Tolentino \\
+Cenários de aceitação e requisitos & \ic{acceptance/}, \ic{docs/REQUISITOS.md} & Lucas \\
+Pipeline e scripts & \ic{.teamcity/}, \ic{ci/*.sh} & João Vitor Santana \\
+Empacotamento e implantação & \ic{Dockerfile}, \ic{docker-compose.yml}, \ic{render.yaml}, \ic{infra/} & Pedro \\
+Dependências e qualidade & \ic{package*.json}, \ic{tsconfig.json}, \ic{eslint.config.mjs} & João Vitor Santana \\
+Documentação & \ic{README.md}, \ic{CHANGELOG.md}, \ic{docs/} (este plano em \LaTeX{} e PDF) & João Gabriel \\
+Evidências & \ic{evidencias/} & Lorran \\
+Imagens Docker (derivado) & \ic{joaogabrielmaia/rotacerta:1.0.N} & Pedro \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+\begin{tabela}{Convenções de nomenclatura}{tab:nomes}
+\begin{tabularx}{\linewidth}{@{}p{3cm}Lp{3.6cm}@{}}
+\toprule
+Elemento & Padrão & Exemplo \\
+\midrule
+Versão de release & MAJOR.MINOR decidido pelo CCB + contador de builds do TeamCity & 1.0.3 \\
+Versão de branch & Número do build + nome da branch; nunca vira release & 1.0.2-docs-evidencia-pipeline \\
+Tag Git & \texttt{v} + versão, criada pelo TeamCity após lançamento & v1.0.3 \\
+Branches & \texttt{feature/}, \texttt{fix/}, \texttt{docs/}, \texttt{chore/} + descrição & fix/dsl-captura-script \\
+Commits & Conventional Commits & fix(ci): \ldots \\
+Requisitos & RFnn e RNFnn; tag no cenário & @RF05 \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+O MAJOR e o MINOR seguem o SemVer e só mudam por decisão do CCB. O PATCH identifica o build da
+\texttt{main} que gerou a release; os números podem pular porque o contador é compartilhado com os
+builds de branch (1.0.1, 1.0.3, 1.0.5).
+
+\subsection{Linhas de base}
+
+\begin{tabela}{Linhas de base}{tab:baselines}
+\begin{tabularx}{\linewidth}{@{}p{2.4cm}Lp{2.8cm}@{}}
+\toprule
+Baseline & Conteúdo e origem & Autorização \\
+\midrule
+v1.0.0 & Arranque: tag no commit \texttt{2b6add8}; imagem construída fora do pipeline para criar o serviço no Render & Gerente de Configuração \\
+v1.0.1 & Primeira versão construída, testada e implantada pelo pipeline (disparo manual) & Critérios automáticos \\
+v1.0.3 & Primeira versão disparada pelo merge na \texttt{main} (PR \#7) & Critérios automáticos \\
+v1.0.N & Cada execução verde da etapa 03 & Critérios automáticos \\
+Novo MINOR/MAJOR & Alteração da versão base no \ic{settings.kts}, por PR & CCB \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+As baselines v1.0.N dispensam aprovação manual porque o grupo adota implantação contínua: todas as
+etapas verdes valem como autorização. Nenhuma tag é movida ou apagada.
+
+\subsection{Estrutura do repositório e proteção da main}
+
+O repositório separa \ic{src/}, \ic{public/}, \ic{tests/}, \ic{acceptance/}, \ic{ci/},
+\ic{.teamcity/}, \ic{infra/}, \ic{docs/} e \ic{evidencias/}. A \texttt{main} exige pull request,
+não permite bypass nem para administradores e bloqueia force-push e exclusão
+(\textbf{Implementado}; PRs \#1 a \#8). O número de aprovações está em zero porque o repositório
+tem um único colaborador; passa a um quando os integrantes forem adicionados.
+
+\subsection{Rastreabilidade}
+
+Cada requisito tem identificador em \ic{docs/REQUISITOS.md}, e cada cenário traz a tag do
+requisito que verifica: \ic{cucumber-js --tags @RF05} executa só os testes daquele requisito. A
+ligação com a entrega é feita pelos commits e pela aba \emph{Changes} do TeamCity, que lista os
+commits contidos em cada versão.
+
+\begin{tabela}{Matriz requisito $\times$ teste (resumo)}{tab:rastreio}
+\begin{tabularx}{\linewidth}{@{}p{4.3cm}LLL@{}}
+\toprule
+Requisito & Unidade & Integração & Aceitação \\
+\midrule
+RF01--RF02 Clientes, entregadores & serviços & clientes, entregadores & contexto do ciclo \\
+RF03--RF04 Pedido e frete & pedidoService, frete & pedidos & @RF03, @RF04 \\
+RF05 Capacidade do veículo & entregadorService & pedidos & @RF05 \\
+RF06--RF07 Ciclo e cancelamento & status, pedidoService & pedidos & @RF06, @RF07 \\
+RF08 Relatórios & relatorioService & relatórios & @RF08 \\
+RF09 Painel web & --- & health & @RF09 @ui \\
+RNF01 Versão em /health & config & health & @RNF01 \\
+RNF02 Tempo de resposta & --- & --- & @RNF02 \\
+RNF03 Validação de entrada & schemas & clientes, pedidos & --- \\
+RNF04 Dependências seguras & --- & --- & npm audit \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+\subsection{Controle de mudanças}
+
+Fluxo de toda mudança:
+\begin{enumerate}
+\item \textbf{Registro:} Issue no GitHub com motivo e prioridade.
+\item \textbf{Análise:} o Gerente de Configuração avalia o impacto; MINOR/MAJOR, pipeline, infraestrutura e dependências principais vão ao CCB.
+\item \textbf{Desenvolvimento:} branch a partir da \texttt{main}; a etapa de commit roda a cada push.
+\item \textbf{Revisão:} pull request com o modelo do repositório e build verde.
+\item \textbf{Integração e entrega:} o merge dispara a cadeia e a Issue é fechada citando a versão implantada.
+\end{enumerate}
+
+Classes de mudança: normal (fluxo completo), padrão (atualização de dependência sem quebra; o
+Dependabot só abre minor e patch) e emergencial (hotfix revisado por um membro do CCB). Exemplo
+real: o \ic{npm audit} apontou a vulnerabilidade GHSA-mrhx-c7xc-m3w5 no Zod, corrigida na branch
+\ic{fix/vulnerabilidade-zod}. Na linha de base 1.0.0, antes de o repositório remoto existir, as
+mudanças foram registradas como itens de auditoria e integradas por merges locais; desde o PR \#1
+todas entram por pull request.
+
+\textbf{CCB.} Presidente: João Gabriel; membros: João Vitor Santana (build e pipeline) e Lucas
+(requisitos e aceitação). Reúne-se sob demanda, de forma remota, e registra as decisões na Issue
+com o rótulo \texttt{ccb}. Situação: \textbf{Planejado}; até esta versão não houve reunião formal.
+
+\subsection{Registro e relato do status da configuração}
+
+\begin{tabela}{Armazenamento e recuperação}{tab:armazenamento}
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}p{3cm}Lp{2.3cm}@{}}
+\toprule
+Item & Onde fica & Retenção e recuperação & Situação \\
+\midrule
+Código, testes, pipeline, documentos & GitHub e clones & Histórico completo e permanente & Implementado \\
+Configuração do TeamCity & \ic{.teamcity/} & Projeto recriado pela importação do DSL & Implementado \\
+Artefatos de build & TeamCity & Regra de limpeza no \ic{settings.kts} & Implementado \\
+Imagens Docker & Docker Hub & Todas as tags mantidas & Implementado \\
+Segredos & Parâmetros do TeamCity & Regeneráveis nos provedores & Implementado \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+\textbf{Release.} Cada versão é uma imagem Docker 1.0.N (API e painel), uma tag Git v1.0.N e, se
+relevante, uma entrada no CHANGELOG. Destinatários: avaliadores e operadores, pela URL do Render.
+Problemas conhecidos: os dados em memória são recriados a cada implantação, e o plano gratuito
+hiberna após 15 minutos sem uso. Instalação local: \ic{docker run -p 3000:3000
+joaogabrielmaia/rotacerta:1.0.N}.
+
+\textbf{Rollback.} A configuração 04 recebe uma versão já publicada (validada pelo formato 1.0.N),
+aciona o deploy hook com essa imagem e roda o smoke test. Situação: \textbf{Configurado}; ainda
+não foi executada.
+
+\subsection{Relatórios e auditorias}
+
+Relatórios: resultados JUnit (aba \emph{Tests}), cobertura, relatório de aceitação, mudanças por
+build (aba \emph{Changes}), auditoria de dependências e histórico de versões (tags, Docker Hub e
+CHANGELOG). Defeitos são Issues com o rótulo \texttt{bug}.
+
+\begin{tabela}{Auditorias de configuração}{tab:auditorias}
+\begin{tabularx}{\linewidth}{@{}p{2.4cm}LL@{}}
+\toprule
+Auditoria & Pergunta & Evidência \\
+\midrule
+Funcional & Os requisitos da versão foram atendidos? & Etapa 02 verde e relatório Cucumber com as tags. \\
+Física & O que está em produção corresponde ao repositório? & \ic{/health} com versão e commit; digest e rótulos da imagem iguais aos da etapa 02. \\
+Processo & As regras do plano foram seguidas? & Commits vindos de pull request e no padrão de mensagens. \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+A primeira auditoria interna (v1.0.0) encontrou 33 problemas, tratados nas mudanças registradas
+no CHANGELOG. A Tabela~\ref{tab:situacao} mostra a situação resultante.
+
+\begin{tabela}{Situação das práticas do plano}{tab:situacao}
+\begin{tabularx}{\linewidth}{@{}Lp{2.8cm}L@{}}
+\toprule
+Prática & Situação & Evidência \\
+\midrule
+Testes de unidade, integração e aceitação & Implementado & Builds do TeamCity; \ic{evidencias/} \\
+Pipeline no TeamCity (etapas 01--03) & Implementado & \ic{evidencias/teamcity/02} e \ic{03} \\
+Disparo automático por commit na \texttt{main} & Implementado & Builds 12--14 e 16--18 (gatilho \texttt{vcs}) \\
+Compilação única com artefato verificado & Implementado & Mesmo sha256 local e no TeamCity; mesmo digest na 02 e na 03 \\
+Implantação no Render pelo pipeline & Implementado & Versões 1.0.1, 1.0.3 e 1.0.5 em \ic{/health} \\
+Proteção da \texttt{main} e pull requests & Implementado & Regra da branch; PRs \#1 a \#8 \\
+Rastreabilidade requisito $\times$ teste & Implementado & \ic{docs/REQUISITOS.md} \\
+Dependabot (minor e patch) & Configurado & \ic{.github/dependabot.yml} \\
+Rollback (etapa 04) & Configurado & Ainda não executado \\
+CCB formal & Planejado & Após a apresentação \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+\section{Marcos}\label{sec:marcos}
+
+\begin{tabela}{Marcos do projeto}{tab:marcos}
+\begin{tabularx}{\linewidth}{@{}p{4.4cm}Lp{2.6cm}@{}}
+\toprule
+Marco & Critério de conclusão & Data \\
+\midrule
+M1 · Plano v1.0 & PGC no modelo RUP & 06/12 (concluído) \\
+M2 · Testes automatizados & Unidade, integração e aceitação passando & 06/12 (concluído) \\
+M3 · Pipeline configurado & \ic{settings.kts} com as etapas 01--04 & 06/12 (concluído) \\
+M4 · Auditoria interna & 33 problemas tratados ou com marco definido & 06/12 (concluído) \\
+M5 · Primeira execução e implantação & Cadeia verde no TeamCity, versão 1.0.N no Render, disparo automático comprovado & 06/12 (concluído) \\
+M6 · Apresentação & Plano, tecnologias, pipeline e lições em até 10 minutos & 09/12/2026 \\
+\bottomrule
+\end{tabularx}
+\end{tabela}
+
+\section{Treinamento e recursos}
+
+O treinamento cobre branches, Conventional Commits e pull requests (todos, em oficina com o
+Gerente de Configuração); TeamCity e Kotlin DSL (todos, aprofundado para Build e Integração);
+Docker e Render (todos, aprofundado para Infraestrutura, com o \ic{docs/IMPLANTACAO.md}); e testes
+automatizados com tags de requisito (todos). Recursos: seis integrantes, contas gratuitas no
+GitHub, Docker Hub, Render e TeamCity Cloud, e Node.js 22, Git e Chrome nas máquinas de
+desenvolvimento. Não há custo financeiro.
+
+\section{Controle de software de fornecedores}\label{sec:fornecedor}
+
+\begin{itemize}
+\item \textbf{Bibliotecas npm:} versões travadas no \ic{package-lock.json}, instaladas com \ic{npm ci}; inclusões e atualizações entram por pull request.
+\item \textbf{Segurança:} \ic{npm audit --omit=dev --audit-level=high} na etapa de commit bloqueia vulnerabilidades altas ou críticas.
+\item \textbf{Atualizações:} o Dependabot abre todo mês pull requests de minor e patch; atualizações MAJOR passam pelo CCB.
+\item \textbf{Imagens base:} \ic{node:22-alpine} e \ic{mcr.microsoft.com/\allowbreak playwright:v1.65.2-noble}; o \ic{playwright-core} é fixado em 1.65.2 para ser igual ao da imagem.
+\item \textbf{Licenças:} RotaCerta sob MIT; só dependências com licenças permissivas (MIT, Apache 2.0, ISC, BSD).
+\item \textbf{Serviços externos:} planos gratuitos sem SLA; toda a configuração está no repositório, e o pipeline pode ser reconstruído em outro provedor sem mudar a aplicação.
+\end{itemize}
+
+\section{Execução do pipeline e lições aprendidas}\label{sec:execucao}
+
+A primeira cadeia rodou em 06/12/2026 no TeamCity Cloud sobre o commit \texttt{ff080f3}: a etapa
+01 passou com 75 testes, a 02 com 11 cenários e o mesmo hash do \ic{dist/} da execução local, e a
+03 publicou a imagem 1.0.1 (o digest da imagem testada) e implantou no Render, onde o smoke test
+confirmou \ic{"versao":"1.0.1"}. Em seguida, o merge do PR \#7 disparou a cadeia sozinho, pelo VCS
+trigger, e a versão 1.0.3 estava no ar cerca de três minutos depois. O push da branch, antes do
+merge, disparou só a etapa 01, como previsto. A Figura~\ref{fig:teamcity} mostra a cadeia da
+versão 1.0.5, gerada pelo merge do PR \#8.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{tc.jpg}
+\caption{Projeto no TeamCity Cloud com as etapas da versão 1.0.5 verdes}
+\label{fig:teamcity}
+\end{figure}
+
+Lições aprendidas, cada uma ligada ao fato que a originou (detalhes em
+\ic{docs/LICOES\_APRENDIDAS.md}):
+\begin{enumerate}
+\item \textbf{Configurar não é executar:} o Kotlin DSL falhou na primeira importação no servidor real e foi corrigido no PR \#6.
+\item \textbf{Construir uma vez:} o Dockerfile recompilava o TypeScript; agora usa o artefato da etapa 01, conferido por sha256.
+\item \textbf{Um teste precisa poder falhar:} o passo de versão passava sem a variável esperada; falhas introduzidas de propósito provam que os testes detectam erros.
+\item \textbf{Segurança desde o primeiro dia:} o \ic{npm audit} achou uma vulnerabilidade alta no Zod antes do primeiro merge.
+\item \textbf{Versionamento considera branches:} o contador do TeamCity é compartilhado, então o nome da branch entra no número dos builds que não são da \texttt{main}.
+\item \textbf{O histórico Git é a prova do processo:} merges locais sem pull request contradiziam o plano; a proteção da \texttt{main} resolveu.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem[Fowler 2014]{fowler2014}
+Fowler, M. (2014). UnitTest. \url{https://martinfowler.com/bliki/UnitTest.html}. Acesso em: 6 dez. 2026.
+
+\bibitem[Humble e Farley 2010]{humble2010}
+Humble, J. e Farley, D. (2010). \emph{Continuous Delivery: reliable software releases through build, test, and deployment automation}. Addison-Wesley.
+
+\bibitem[IBM 2006]{rup}
+IBM (2006). Rational Unified Process: modelo do Plano de Gerenciamento de Configuração (\texttt{rup\_cmpln.dot}).
+
+\bibitem[IEEE 2012]{ieee828}
+IEEE (2012). \emph{IEEE Std 828-2012: Configuration Management in Systems and Software Engineering}. IEEE.
+
+\bibitem[JetBrains 2026]{teamcity}
+JetBrains (2026). TeamCity Documentation: Kotlin DSL, build chains e VCS triggers. \url{https://www.jetbrains.com/help/teamcity/}. Acesso em: 6 dez. 2026.
+
+\bibitem[Preston-Werner]{semver}
+Preston-Werner, T. Semantic Versioning 2.0.0. \url{https://semver.org/lang/pt-BR/}. Acesso em: 6 dez. 2026.
+
+\bibitem[Render 2026]{render}
+Render (2026). Deploy a Prebuilt Docker Image e Deploy Hooks. \url{https://render.com/docs}. Acesso em: 6 dez. 2026.
+
+\end{thebibliography}
+
+\end{document}
