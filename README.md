@@ -101,6 +101,10 @@ docs/            requisitos, implantação, lições aprendidas e plano de GC
 evidencias/      relatórios de execução local (ci/coletar-evidencias.sh)
 ```
 
+## Licença
+
+[MIT](LICENSE).
+
 ## Convenções
 
 Fluxo de branches, padrão de commits e versionamento estão em [`CONTRIBUTING.md`](CONTRIBUTING.md).
