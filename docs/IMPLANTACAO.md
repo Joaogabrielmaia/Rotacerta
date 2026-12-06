@@ -43,7 +43,7 @@ Sem `--build-arg APP_VERSION`, a imagem sai com a versão `dev`. Esta primeira p
 1. *New › Web Service › Existing Image*: `docker.io/joaogabrielmaia/rotacerta:latest`.
 2. Nome `rotacerta`, plano **Free**, *Health Check Path* `/health`.
 3. Depois de criado, copie a URL em *Settings › Deploy Hook*.
-4. Se a URL pública não for `https://rotacerta.onrender.com`, ajuste `env.PRODUCTION_URL` em `.teamcity/settings.kts`.
+4. O nome `rotacerta` já estava em uso no Render, então a URL pública ficou `https://rotacerta-6zii.onrender.com`, que é o valor de `env.PRODUCTION_URL` em `.teamcity/settings.kts`.
 
 O arquivo `render.yaml` descreve o mesmo serviço, caso prefiram criar via *Blueprint*. Nesse caso, deixe o auto-sync do Blueprint desligado: ele aponta para `:latest` e poderia sobrescrever a versão implantada pelo pipeline.
 
@@ -105,7 +105,7 @@ No TeamCity, abra **03 · Lançamento › Build Chains**: as três etapas rodam 
 
 - a imagem `joaogabrielmaia/rotacerta:1.0.N` aparece no Docker Hub;
 - o Render implanta essa versão;
-- `https://rotacerta.onrender.com/health` mostra `"versao":"1.0.N"`;
+- `https://rotacerta-6zii.onrender.com/health` mostra `"versao":"1.0.N"`;
 - a tag `v1.0.N` é criada no GitHub.
 
 ## 7. Registrar as evidências
