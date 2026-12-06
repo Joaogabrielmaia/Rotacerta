@@ -10,8 +10,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Número de build com sufixo de branch; versão completa gravada no pacote.
 - `deploy-render.sh` sem dependência de Node no agente.
 - Passo de versão da aceitação falha sem `EXPECTED_VERSION`.
+- Playwright fixado em 1.65.2, igual à imagem de testes do pipeline.
+- Guia de implantação com os argumentos de versão no `docker build` manual.
+- URL canônica do repositório (`Joaogabrielmaia/Rotacerta`) e servidor TeamCity 2025.07.2.
 
 ### Adicionado
+- LICENSE (MIT), `.gitattributes` com fim de linha LF e Dependabot mensal para npm e Docker.
 - Configuração 04 · Rollback e regra de limpeza de artefatos no TeamCity.
 - Requisitos com IDs, tags nos cenários e matriz requisito × teste.
 - Cenário de aceitação do painel web no navegador (Playwright).
@@ -19,7 +23,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Teste de unidade isolado do `PedidoService` com dublês.
 - Evidências locais reproduzíveis (`ci/coletar-evidencias.sh`), lições aprendidas e modelos de Issue.
 
-## [1.0.0] - 2026-12-06 (linha de base; ainda não implantada)
+## [1.0.0] - 2026-12-06 (linha de base de arranque)
+
+Imagem `joaogabrielmaia/rotacerta:1.0.0` publicada manualmente no Docker Hub para criar o serviço no Render; ainda não implantada. As versões seguintes saem do pipeline.
 
 ### Adicionado
 - Cadastro de clientes e entregadores, com capacidade de carga por tipo de veículo.

@@ -1,22 +1,22 @@
 
- RUN  v5.1.2 /tmp/tmp.DaCh728AtC/repo
+ RUN  v5.1.2 /tmp/tmp.qTNc4SDGXg/repo
       Coverage enabled with v8
 
- ✓ |unit| tests/unit/pedidoService.test.ts (10 tests) 15ms
- ✓ |unit| tests/unit/schemas.test.ts (3 tests) 8ms
- ✓ |unit| tests/unit/entregadorService.test.ts (6 tests) 6ms
- ✓ |unit| tests/unit/pedidoService.isolado.test.ts (3 tests) 6ms
- ✓ |unit| tests/unit/clienteService.test.ts (4 tests) 5ms
- ✓ |unit| tests/unit/memoryRepository.test.ts (5 tests) 4ms
- ✓ |unit| tests/unit/config.test.ts (3 tests) 5ms
- ✓ |unit| tests/unit/relatorioService.test.ts (3 tests) 4ms
- ✓ |unit| tests/unit/frete.test.ts (9 tests) 4ms
- ✓ |unit| tests/unit/status.test.ts (5 tests) 4ms
+ ✓ |unit| tests/unit/pedidoService.test.ts (10 tests) 27ms
+ ✓ |unit| tests/unit/entregadorService.test.ts (6 tests) 7ms
+ ✓ |unit| tests/unit/schemas.test.ts (3 tests) 10ms
+ ✓ |unit| tests/unit/pedidoService.isolado.test.ts (3 tests) 7ms
+ ✓ |unit| tests/unit/clienteService.test.ts (4 tests) 7ms
+ ✓ |unit| tests/unit/config.test.ts (3 tests) 6ms
+ ✓ |unit| tests/unit/memoryRepository.test.ts (5 tests) 7ms
+ ✓ |unit| tests/unit/relatorioService.test.ts (3 tests) 7ms
+ ✓ |unit| tests/unit/frete.test.ts (9 tests) 6ms
+ ✓ |unit| tests/unit/status.test.ts (5 tests) 6ms
 
  Test Files  10 passed (10)
       Tests  51 passed (51)
-   Start at  11:37:50
-   Duration  1.21s (import 39%, worker 33%, tests 19%, transform 8%)
+   Start at  13:03:01
+   Duration  1.66s (import 38%, worker 34%, tests 20%, transform 8%)
 
 [34m % [39m[2mCoverage report from [22m[33mv8[39m
 
