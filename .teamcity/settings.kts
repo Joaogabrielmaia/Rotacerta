@@ -95,13 +95,14 @@ object Commit : BuildType({
             name = "Número do build"
             scriptContent = "ci/build-number.sh %teamcity.build.branch.is_default% %build.number% %teamcity.build.branch%"
         }
-        nodeStep("Instalar dependências", "npm ci --no-audit --no-fund")
-        nodeStep("Análise estática (ESLint)", "npm run lint")
-        nodeStep("Auditoria de dependências", "npm audit --omit=dev --audit-level=high")
-        nodeStep("Compilação (build)", "npm run build")
-        nodeStep("Testes de unidade", "VITEST_PROJECT=unit npx vitest run --project unit --coverage")
-        nodeStep("Testes de integração", "VITEST_PROJECT=integration npx vitest run --project integration")
-        nodeStep(
+        Etapas.node(this, "Instalar dependências", "npm ci --no-audit --no-fund")
+        Etapas.node(this, "Análise estática (ESLint)", "npm run lint")
+        Etapas.node(this, "Auditoria de dependências", "npm audit --omit=dev --audit-level=high")
+        Etapas.node(this, "Compilação (build)", "npm run build")
+        Etapas.node(this, "Testes de unidade", "VITEST_PROJECT=unit npx vitest run --project unit --coverage")
+        Etapas.node(this, "Testes de integração", "VITEST_PROJECT=integration npx vitest run --project integration")
+        Etapas.node(
+            this,
             "Empacotar artefato",
             """
                 npm pkg set version="${'$'}(cat build-number.txt)"
@@ -175,7 +176,8 @@ object Aceitacao : BuildType({
             name = "Subir container de aceitação"
             scriptContent = "ci/start-container.sh rotacerta-aceitacao %porta.aceitacao%"
         }
-        nodeStep(
+        Etapas.node(
+            this,
             "Testes de aceitação (Cucumber + navegador)",
             """
                 npm ci --no-audit --no-fund
@@ -334,17 +336,20 @@ object Rollback : BuildType({
     }
 })
 
-fun BuildSteps.nodeStep(
-    nome: String,
-    comando: String,
-    imagem: String = "%node.imagem%",
-    parametrosDocker: String? = null,
-) {
-    script {
-        name = nome
-        scriptContent = comando
-        dockerImage = imagem
-        dockerImagePlatform = ScriptBuildStep.ImagePlatform.Linux
-        if (parametrosDocker != null) dockerRunParameters = parametrosDocker
+object Etapas {
+    fun node(
+        passos: BuildSteps,
+        nome: String,
+        comando: String,
+        imagem: String = "%node.imagem%",
+        parametrosDocker: String? = null,
+    ) {
+        passos.script {
+            name = nome
+            scriptContent = comando
+            dockerImage = imagem
+            dockerImagePlatform = ScriptBuildStep.ImagePlatform.Linux
+            if (parametrosDocker != null) dockerRunParameters = parametrosDocker
+        }
     }
 }
