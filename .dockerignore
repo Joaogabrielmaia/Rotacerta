@@ -1,0 +1,12 @@
+node_modules
+dist
+reports
+coverage
+.git
+.teamcity
+docs
+tests
+acceptance
+*.tar.gz
+*.tgz
+*.md

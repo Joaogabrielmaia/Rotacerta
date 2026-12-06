@@ -1,0 +1,37 @@
+# Servidor TeamCity + 1 agente com acesso ao Docker do host (Linux).
+# Subir: docker compose up -d  ->  http://localhost:8111
+services:
+  teamcity-server:
+    image: jetbrains/teamcity-server:2025.07
+    container_name: teamcity-server
+    ports:
+      - "8111:8111"
+    volumes:
+      - teamcity-data:/data/teamcity_server/datadir
+      - teamcity-logs:/opt/teamcity/logs
+    restart: unless-stopped
+
+  teamcity-agent:
+    image: jetbrains/teamcity-agent:2025.07
+    container_name: teamcity-agent
+    user: root
+    network_mode: host
+    environment:
+      SERVER_URL: http://localhost:8111
+      AGENT_NAME: agente-linux-docker
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /opt/buildagent/work:/opt/buildagent/work
+      - /opt/buildagent/temp:/opt/buildagent/temp
+      - /opt/buildagent/tools:/opt/buildagent/tools
+      - /opt/buildagent/plugins:/opt/buildagent/plugins
+      - /opt/buildagent/system:/opt/buildagent/system
+      - teamcity-agent-conf:/data/teamcity_agent/conf
+    depends_on:
+      - teamcity-server
+    restart: unless-stopped
+
+volumes:
+  teamcity-data:
+  teamcity-logs:
+  teamcity-agent-conf:
