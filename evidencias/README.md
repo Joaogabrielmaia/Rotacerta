@@ -7,6 +7,7 @@ Arquivos gerados por `ci/coletar-evidencias.sh` a partir de um clone limpo do re
 | Arquivo | O que comprova |
 | --- | --- |
 | `teamcity/01-primeira-imagem.txt` | Baseline de arranque 1.0.0: imagem construída e testada (`/health` UP, versão 1.0.0) e publicada no Docker Hub com as tags `1.0.0` e `latest`. Feita manualmente, fora do pipeline; por isso o rótulo `dist-sha256` é `local` |
+| `teamcity/02-primeira-cadeia-1.0.1.md` e `.jpg` | Primeira execução completa no TeamCity Cloud: 75 testes no commit, 11 cenários na aceitação, a mesma imagem (digest `074a68…`) publicada no Docker Hub, implantada no Render e verificada pelo smoke test; tag `v1.0.1` criada |
 
 | Arquivo | O que comprova |
 | --- | --- |
