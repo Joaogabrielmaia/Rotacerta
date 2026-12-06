@@ -10,3 +10,7 @@ acceptance
 *.tgz
 *.md
 src
+evidencias
+.github
+ci
+infra

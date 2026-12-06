@@ -58,7 +58,7 @@ project {
 
 object RepositorioGitHub : GitVcsRoot({
     name = "rotacerta (GitHub)"
-    url = "https://github.com/Joaogabrielmaia/rotacerta.git"
+    url = "https://github.com/Joaogabrielmaia/Rotacerta.git"
     branch = "refs/heads/main"
     branchSpec = "+:refs/heads/*"
     useTagsAsBranches = false

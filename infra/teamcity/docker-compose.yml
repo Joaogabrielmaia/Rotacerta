@@ -2,7 +2,7 @@
 # Subir: docker compose up -d  ->  http://localhost:8111
 services:
   teamcity-server:
-    image: jetbrains/teamcity-server:2025.07
+    image: jetbrains/teamcity-server:2025.07.2
     container_name: teamcity-server
     ports:
       - "8111:8111"
@@ -12,7 +12,7 @@ services:
     restart: unless-stopped
 
   teamcity-agent:
-    image: jetbrains/teamcity-agent:2025.07
+    image: jetbrains/teamcity-agent:2025.07.2
     container_name: teamcity-agent
     user: root
     network_mode: host
