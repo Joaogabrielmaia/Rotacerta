@@ -2,6 +2,8 @@
 
 Sistema de gestão de pedidos e entregas: cadastro de clientes e entregadores, cálculo de frete, controle do ciclo de vida do pedido e painel web de acompanhamento.
 
+Em produção: https://rotacerta-6zii.onrender.com (plano gratuito do Render; a primeira requisição depois de um tempo parado pode levar cerca de 1 minuto).
+
 Projeto do Trabalho Prático de **Gerência de Configuração e Evolução de Software** (PUC Minas) — **Grupo 5 · TeamCity**.
 
 Papéis propostos no PGC, pendentes de confirmação pelo grupo:

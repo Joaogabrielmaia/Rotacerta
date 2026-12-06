@@ -15,6 +15,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - URL canônica do repositório (`Joaogabrielmaia/Rotacerta`) e servidor TeamCity 2025.07.2.
 
 ### Adicionado
+- Serviço em produção no Render: https://rotacerta-6zii.onrender.com (imagem 1.0.0).
+- Proteção da `main` (PR obrigatório, sem bypass) e release `v1.0.0` no GitHub.
 - LICENSE (MIT), `.gitattributes` com fim de linha LF e Dependabot mensal para npm e Docker.
 - Configuração 04 · Rollback e regra de limpeza de artefatos no TeamCity.
 - Requisitos com IDs, tags nos cenários e matriz requisito × teste.

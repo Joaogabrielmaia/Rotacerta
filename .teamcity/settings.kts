@@ -32,7 +32,7 @@ project {
         param("playwright.imagem", "mcr.microsoft.com/playwright:v1.65.2-noble")
         param("env.DOCKERHUB_USER", "joaogabrielmaia")
         param("env.DOCKER_REPOSITORY", "joaogabrielmaia/rotacerta")
-        param("env.PRODUCTION_URL", "https://rotacerta.onrender.com")
+        param("env.PRODUCTION_URL", "https://rotacerta-6zii.onrender.com")
     }
 
     features {
