@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+### Demonstração
+- Merge feito ao vivo na apresentação de 09/12/2026 para disparar o pipeline.
+
 ### Adicionado (PGC v1.4)
 - Pipeline executado no TeamCity Cloud: versões 1.0.1, 1.0.3 e 1.0.5 construídas, testadas e implantadas pelo pipeline; 1.0.3 e 1.0.5 disparadas pelo merge na `main`.
 - PGC v1.4 no modelo SBC (PDF e fonte LaTeX em `docs/pgc/`).
